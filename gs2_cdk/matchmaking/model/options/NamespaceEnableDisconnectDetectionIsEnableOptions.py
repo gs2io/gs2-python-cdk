@@ -23,6 +23,7 @@ from ..enums.NamespaceEnableDisconnectDetection import NamespaceEnableDisconnect
 from ..enums.NamespaceCreateGatheringTriggerType import NamespaceCreateGatheringTriggerType
 from ..enums.NamespaceCompleteMatchmakingTriggerType import NamespaceCompleteMatchmakingTriggerType
 from ..enums.NamespaceEnableCollaborateSeasonRating import NamespaceEnableCollaborateSeasonRating
+from ..enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
 
 
 class NamespaceEnableDisconnectDetectionIsEnableOptions:

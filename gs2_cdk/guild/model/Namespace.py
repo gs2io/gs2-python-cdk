@@ -25,6 +25,7 @@ from ...core.model import LogSetting
 from ..ref.NamespaceRef import NamespaceRef
 from .CurrentMasterData import CurrentMasterData
 from .GuildModel import GuildModel
+from .enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
 
 from .options.NamespaceOptions import NamespaceOptions
 
@@ -50,6 +51,8 @@ class Namespace(CdkResource):
     leave_guild_script: Optional[ScriptSetting] = None
     change_role_script: Optional[ScriptSetting] = None
     delete_guild_script: Optional[ScriptSetting] = None
+    enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat] = None
+    collaborate_chat_namespace_id: Optional[str] = None
     log_setting: Optional[LogSetting] = None
 
     def __init__(
@@ -81,6 +84,8 @@ class Namespace(CdkResource):
         self.leave_guild_script = options.leave_guild_script if options.leave_guild_script else None
         self.change_role_script = options.change_role_script if options.change_role_script else None
         self.delete_guild_script = options.delete_guild_script if options.delete_guild_script else None
+        self.enable_collaborate_chat = options.enable_collaborate_chat if options.enable_collaborate_chat else None
+        self.collaborate_chat_namespace_id = options.collaborate_chat_namespace_id if options.collaborate_chat_namespace_id else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
             self,
@@ -153,6 +158,10 @@ class Namespace(CdkResource):
         if self.delete_guild_script is not None:
             properties["DeleteGuildScript"] = self.delete_guild_script.properties(
             )
+        if self.enable_collaborate_chat is not None:
+            properties["EnableCollaborateChat"] = self.enable_collaborate_chat
+        if self.collaborate_chat_namespace_id is not None:
+            properties["CollaborateChatNamespaceId"] = self.collaborate_chat_namespace_id
         if self.log_setting is not None:
             properties["LogSetting"] = self.log_setting.properties(
             )

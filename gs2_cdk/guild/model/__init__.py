@@ -13,6 +13,9 @@
 # permissions and limitations under the License.
 from .Namespace import Namespace
 from .options.NamespaceOptions import NamespaceOptions
+from .enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
+from .options.NamespaceEnableCollaborateChatIsEnableOptions import NamespaceEnableCollaborateChatIsEnableOptions
+from .options.NamespaceEnableCollaborateChatIsDisableOptions import NamespaceEnableCollaborateChatIsDisableOptions
 from .GuildModel import GuildModel
 from .options.GuildModelOptions import GuildModelOptions
 from .Guild import Guild

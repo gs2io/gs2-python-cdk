@@ -30,6 +30,7 @@ from .enums.NamespaceEnableDisconnectDetection import NamespaceEnableDisconnectD
 from .enums.NamespaceCreateGatheringTriggerType import NamespaceCreateGatheringTriggerType
 from .enums.NamespaceCompleteMatchmakingTriggerType import NamespaceCompleteMatchmakingTriggerType
 from .enums.NamespaceEnableCollaborateSeasonRating import NamespaceEnableCollaborateSeasonRating
+from .enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
 
 from .options.NamespaceOptions import NamespaceOptions
 
@@ -53,6 +54,8 @@ class Namespace(CdkResource):
     enable_collaborate_season_rating: Optional[NamespaceEnableCollaborateSeasonRating] = None
     collaborate_season_rating_namespace_id: Optional[str] = None
     collaborate_season_rating_ttl: Optional[int] = None
+    enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat] = None
+    collaborate_chat_namespace_id: Optional[str] = None
     change_rating_script: Optional[ScriptSetting] = None
     join_notification: Optional[NotificationSetting] = None
     leave_notification: Optional[NotificationSetting] = None
@@ -87,6 +90,8 @@ class Namespace(CdkResource):
         self.enable_collaborate_season_rating = options.enable_collaborate_season_rating if options.enable_collaborate_season_rating else None
         self.collaborate_season_rating_namespace_id = options.collaborate_season_rating_namespace_id if options.collaborate_season_rating_namespace_id else None
         self.collaborate_season_rating_ttl = options.collaborate_season_rating_ttl if options.collaborate_season_rating_ttl else None
+        self.enable_collaborate_chat = options.enable_collaborate_chat if options.enable_collaborate_chat else None
+        self.collaborate_chat_namespace_id = options.collaborate_chat_namespace_id if options.collaborate_chat_namespace_id else None
         self.change_rating_script = options.change_rating_script if options.change_rating_script else None
         self.join_notification = options.join_notification if options.join_notification else None
         self.leave_notification = options.leave_notification if options.leave_notification else None
@@ -147,6 +152,10 @@ class Namespace(CdkResource):
             properties["CollaborateSeasonRatingNamespaceId"] = self.collaborate_season_rating_namespace_id
         if self.collaborate_season_rating_ttl is not None:
             properties["CollaborateSeasonRatingTtl"] = self.collaborate_season_rating_ttl
+        if self.enable_collaborate_chat is not None:
+            properties["EnableCollaborateChat"] = self.enable_collaborate_chat
+        if self.collaborate_chat_namespace_id is not None:
+            properties["CollaborateChatNamespaceId"] = self.collaborate_chat_namespace_id
         if self.change_rating_script is not None:
             properties["ChangeRatingScript"] = self.change_rating_script.properties(
             )

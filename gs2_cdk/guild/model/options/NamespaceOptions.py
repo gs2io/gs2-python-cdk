@@ -21,6 +21,7 @@ from ..TransactionSettingV2 import TransactionSettingV2
 from ....core.model import NotificationSetting
 from ....core.model import ScriptSetting
 from ....core.model import LogSetting
+from ..enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
 
 
 class NamespaceOptions:
@@ -42,6 +43,8 @@ class NamespaceOptions:
     leave_guild_script: Optional[ScriptSetting]
     change_role_script: Optional[ScriptSetting]
     delete_guild_script: Optional[ScriptSetting]
+    enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat]
+    collaborate_chat_namespace_id: Optional[str]
     log_setting: Optional[LogSetting]
     
     def __init__(
@@ -63,6 +66,8 @@ class NamespaceOptions:
         leave_guild_script: Optional[ScriptSetting] = None,
         change_role_script: Optional[ScriptSetting] = None,
         delete_guild_script: Optional[ScriptSetting] = None,
+        enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat] = None,
+        collaborate_chat_namespace_id: Optional[str] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
@@ -82,5 +87,7 @@ class NamespaceOptions:
         self.leave_guild_script = leave_guild_script
         self.change_role_script = change_role_script
         self.delete_guild_script = delete_guild_script
+        self.enable_collaborate_chat = enable_collaborate_chat
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
         self.log_setting = log_setting
 

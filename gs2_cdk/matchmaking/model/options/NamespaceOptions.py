@@ -25,6 +25,7 @@ from ..enums.NamespaceEnableDisconnectDetection import NamespaceEnableDisconnect
 from ..enums.NamespaceCreateGatheringTriggerType import NamespaceCreateGatheringTriggerType
 from ..enums.NamespaceCompleteMatchmakingTriggerType import NamespaceCompleteMatchmakingTriggerType
 from ..enums.NamespaceEnableCollaborateSeasonRating import NamespaceEnableCollaborateSeasonRating
+from ..enums.NamespaceEnableCollaborateChat import NamespaceEnableCollaborateChat
 
 
 class NamespaceOptions:
@@ -44,6 +45,8 @@ class NamespaceOptions:
     enable_collaborate_season_rating: Optional[NamespaceEnableCollaborateSeasonRating]
     collaborate_season_rating_namespace_id: Optional[str]
     collaborate_season_rating_ttl: Optional[int]
+    enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat]
+    collaborate_chat_namespace_id: Optional[str]
     change_rating_script: Optional[ScriptSetting]
     join_notification: Optional[NotificationSetting]
     leave_notification: Optional[NotificationSetting]
@@ -68,6 +71,8 @@ class NamespaceOptions:
         enable_collaborate_season_rating: Optional[NamespaceEnableCollaborateSeasonRating] = None,
         collaborate_season_rating_namespace_id: Optional[str] = None,
         collaborate_season_rating_ttl: Optional[int] = None,
+        enable_collaborate_chat: Optional[NamespaceEnableCollaborateChat] = None,
+        collaborate_chat_namespace_id: Optional[str] = None,
         change_rating_script: Optional[ScriptSetting] = None,
         join_notification: Optional[NotificationSetting] = None,
         leave_notification: Optional[NotificationSetting] = None,
@@ -90,6 +95,8 @@ class NamespaceOptions:
         self.enable_collaborate_season_rating = enable_collaborate_season_rating
         self.collaborate_season_rating_namespace_id = collaborate_season_rating_namespace_id
         self.collaborate_season_rating_ttl = collaborate_season_rating_ttl
+        self.enable_collaborate_chat = enable_collaborate_chat
+        self.collaborate_chat_namespace_id = collaborate_chat_namespace_id
         self.change_rating_script = change_rating_script
         self.join_notification = join_notification
         self.leave_notification = leave_notification
