@@ -14,14 +14,18 @@
 from __future__ import annotations
 from typing import *
 from ..SlotModel import SlotModel
+from ..enums.PropertyFormModelEnableUniquePropertyId import PropertyFormModelEnableUniquePropertyId
 
 
 class PropertyFormModelOptions:
     metadata: Optional[str]
+    unique_property_id_regex: Optional[str]
     
     def __init__(
         self,
         metadata: Optional[str] = None,
+        unique_property_id_regex: Optional[str] = None,
     ):
         self.metadata = metadata
+        self.unique_property_id_regex = unique_property_id_regex
 

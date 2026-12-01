@@ -15,22 +15,62 @@ from __future__ import annotations
 from typing import *
 from .SlotModel import SlotModel
 from .options.PropertyFormModelOptions import PropertyFormModelOptions
+from .options.PropertyFormModelEnableUniquePropertyIdIsEnableOptions import PropertyFormModelEnableUniquePropertyIdIsEnableOptions
+from .options.PropertyFormModelEnableUniquePropertyIdIsDisableOptions import PropertyFormModelEnableUniquePropertyIdIsDisableOptions
+from .enums.PropertyFormModelEnableUniquePropertyId import PropertyFormModelEnableUniquePropertyId
 
 
 class PropertyFormModel:
     name: str
     slots: List[SlotModel]
+    enable_unique_property_id: PropertyFormModelEnableUniquePropertyId
     metadata: Optional[str] = None
+    unique_property_id_regex: Optional[str] = None
 
     def __init__(
         self,
         name: str,
         slots: List[SlotModel],
+        enable_unique_property_id: PropertyFormModelEnableUniquePropertyId,
         options: Optional[PropertyFormModelOptions] = PropertyFormModelOptions(),
     ):
         self.name = name
         self.slots = slots
+        self.enable_unique_property_id = enable_unique_property_id
         self.metadata = options.metadata if options.metadata else None
+        self.unique_property_id_regex = options.unique_property_id_regex if options.unique_property_id_regex else None
+
+    @staticmethod
+    def enable_unique_property_id_is_enable(
+        name: str,
+        slots: List[SlotModel],
+        options: Optional[PropertyFormModelEnableUniquePropertyIdIsEnableOptions] = PropertyFormModelEnableUniquePropertyIdIsEnableOptions(),
+    ) -> PropertyFormModel:
+        return PropertyFormModel(
+            name,
+            slots,
+            PropertyFormModelEnableUniquePropertyId.ENABLE,
+            PropertyFormModelOptions(
+                options.metadata,
+                options.unique_property_id_regex,
+            ),
+        )
+
+    @staticmethod
+    def enable_unique_property_id_is_disable(
+        name: str,
+        slots: List[SlotModel],
+        options: Optional[PropertyFormModelEnableUniquePropertyIdIsDisableOptions] = PropertyFormModelEnableUniquePropertyIdIsDisableOptions(),
+    ) -> PropertyFormModel:
+        return PropertyFormModel(
+            name,
+            slots,
+            PropertyFormModelEnableUniquePropertyId.DISABLE,
+            PropertyFormModelOptions(
+                options.metadata,
+                options.unique_property_id_regex,
+            ),
+        )
 
     def properties(
         self,
@@ -47,5 +87,9 @@ class PropertyFormModel:
                 )
                 for v in self.slots
             ]
+        if self.enable_unique_property_id is not None:
+            properties["enableUniquePropertyId"] = self.enable_unique_property_id.value
+        if self.unique_property_id_regex is not None:
+            properties["uniquePropertyIdRegex"] = self.unique_property_id_regex
 
         return properties
