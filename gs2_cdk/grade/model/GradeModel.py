@@ -25,6 +25,7 @@ class GradeModel:
     grade_entries: List[GradeEntryModel]
     metadata: Optional[str] = None
     default_grades: Optional[List[DefaultGradeModel]] = None
+    acquire_experience_suffix: Optional[str] = None
     acquire_action_rates: Optional[List[AcquireActionRate]] = None
 
     def __init__(
@@ -39,6 +40,7 @@ class GradeModel:
         self.grade_entries = grade_entries
         self.metadata = options.metadata if options.metadata else None
         self.default_grades = options.default_grades if options.default_grades else None
+        self.acquire_experience_suffix = options.acquire_experience_suffix if options.acquire_experience_suffix else None
         self.acquire_action_rates = options.acquire_action_rates if options.acquire_action_rates else None
 
     def properties(
@@ -58,6 +60,8 @@ class GradeModel:
             ]
         if self.experience_model_id is not None:
             properties["experienceModelId"] = self.experience_model_id
+        if self.acquire_experience_suffix is not None:
+            properties["acquireExperienceSuffix"] = self.acquire_experience_suffix
         if self.grade_entries is not None:
             properties["gradeEntries"] = [
                 v.properties(

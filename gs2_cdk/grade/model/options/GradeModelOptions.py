@@ -21,15 +21,18 @@ from ..AcquireActionRate import AcquireActionRate
 class GradeModelOptions:
     metadata: Optional[str]
     default_grades: Optional[List[DefaultGradeModel]]
+    acquire_experience_suffix: Optional[str]
     acquire_action_rates: Optional[List[AcquireActionRate]]
     
     def __init__(
         self,
         metadata: Optional[str] = None,
         default_grades: Optional[List[DefaultGradeModel]] = None,
+        acquire_experience_suffix: Optional[str] = None,
         acquire_action_rates: Optional[List[AcquireActionRate]] = None,
     ):
         self.metadata = metadata
         self.default_grades = default_grades
+        self.acquire_experience_suffix = acquire_experience_suffix
         self.acquire_action_rates = acquire_action_rates
 
