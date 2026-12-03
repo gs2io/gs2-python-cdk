@@ -209,6 +209,7 @@ src/gs2_cdk/experience/model/AcquireActionResult.py
 src/gs2_cdk/experience/model/ConsumeActionResult.py
 src/gs2_cdk/experience/model/CurrentMasterData.py
 src/gs2_cdk/experience/model/ExperienceModel.py
+src/gs2_cdk/experience/model/LevelSyncSetting.py
 src/gs2_cdk/experience/model/Namespace.py
 src/gs2_cdk/experience/model/Threshold.py
 src/gs2_cdk/experience/model/TransactionResult.py
@@ -221,11 +222,14 @@ src/gs2_cdk/experience/ref/NamespaceRef.py
 src/gs2_cdk/experience/ref/ThresholdRef.py
 src/gs2_cdk/experience/ref/__init__.py
 src/gs2_cdk/experience/stamp_sheet/AddExperienceByUserId.py
+src/gs2_cdk/experience/stamp_sheet/AddLevelSyncCapacityByUserId.py
 src/gs2_cdk/experience/stamp_sheet/AddRankCapByUserId.py
 src/gs2_cdk/experience/stamp_sheet/MultiplyAcquireActionsByUserId.py
 src/gs2_cdk/experience/stamp_sheet/SetExperienceByUserId.py
+src/gs2_cdk/experience/stamp_sheet/SetLevelSyncCapacityByUserId.py
 src/gs2_cdk/experience/stamp_sheet/SetRankCapByUserId.py
 src/gs2_cdk/experience/stamp_sheet/SubExperienceByUserId.py
+src/gs2_cdk/experience/stamp_sheet/SubLevelSyncCapacityByUserId.py
 src/gs2_cdk/experience/stamp_sheet/SubRankCapByUserId.py
 src/gs2_cdk/experience/stamp_sheet/VerifyRankByUserId.py
 src/gs2_cdk/experience/stamp_sheet/VerifyRankCapByUserId.py

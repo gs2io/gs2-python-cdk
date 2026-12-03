@@ -27,6 +27,7 @@ class MultiplyAcquireActionsByUserId(AcquireAction):
         rate_name: str,
         acquire_actions: Optional[List[AcquireAction]] = None,
         base_rate: Optional[float] = None,
+        use_effective_rank: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -37,6 +38,7 @@ class MultiplyAcquireActionsByUserId(AcquireAction):
         properties["rateName"] = rate_name
         properties["acquireActions"] = acquire_actions
         properties["baseRate"] = base_rate
+        properties["useEffectiveRank"] = use_effective_rank
         properties["userId"] = user_id
 
         super().__init__(

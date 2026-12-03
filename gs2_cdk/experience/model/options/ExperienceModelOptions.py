@@ -14,18 +14,22 @@
 from __future__ import annotations
 from typing import *
 from ..Threshold import Threshold
+from ..LevelSyncSetting import LevelSyncSetting
 from ..AcquireActionRate import AcquireActionRate
 
 
 class ExperienceModelOptions:
     metadata: Optional[str]
+    level_sync: Optional[LevelSyncSetting]
     acquire_action_rates: Optional[List[AcquireActionRate]]
     
     def __init__(
         self,
         metadata: Optional[str] = None,
+        level_sync: Optional[LevelSyncSetting] = None,
         acquire_action_rates: Optional[List[AcquireActionRate]] = None,
     ):
         self.metadata = metadata
+        self.level_sync = level_sync
         self.acquire_action_rates = acquire_action_rates
 

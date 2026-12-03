@@ -22,8 +22,11 @@ from ..stamp_sheet.AddRankCapByUserId import AddRankCapByUserId
 from ..stamp_sheet.SetRankCapByUserId import SetRankCapByUserId
 from ..stamp_sheet.MultiplyAcquireActionsByUserId import MultiplyAcquireActionsByUserId
 from ...core.model import AcquireAction
+from ..stamp_sheet.AddLevelSyncCapacityByUserId import AddLevelSyncCapacityByUserId
+from ..stamp_sheet.SetLevelSyncCapacityByUserId import SetLevelSyncCapacityByUserId
 from ..stamp_sheet.SubExperienceByUserId import SubExperienceByUserId
 from ..stamp_sheet.SubRankCapByUserId import SubRankCapByUserId
+from ..stamp_sheet.SubLevelSyncCapacityByUserId import SubLevelSyncCapacityByUserId
 from ..stamp_sheet.VerifyRankByUserId import VerifyRankByUserId
 from ..stamp_sheet.VerifyRankCapByUserId import VerifyRankCapByUserId
 
@@ -115,6 +118,7 @@ class NamespaceRef:
         rate_name: str,
         acquire_actions: Optional[List[AcquireAction]] = None,
         base_rate: Optional[float] = None,
+        use_effective_rank: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> MultiplyAcquireActionsByUserId:
         return MultiplyAcquireActionsByUserId(
@@ -124,6 +128,33 @@ class NamespaceRef:
             rate_name,
             acquire_actions,
             base_rate,
+            use_effective_rank,
+            user_id,
+        )
+
+    def add_level_sync_capacity(
+        self,
+        experience_name: str,
+        capacity: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> AddLevelSyncCapacityByUserId:
+        return AddLevelSyncCapacityByUserId(
+            self.namespace_name,
+            experience_name,
+            capacity,
+            user_id,
+        )
+
+    def set_level_sync_capacity(
+        self,
+        experience_name: str,
+        capacity: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> SetLevelSyncCapacityByUserId:
+        return SetLevelSyncCapacityByUserId(
+            self.namespace_name,
+            experience_name,
+            capacity,
             user_id,
         )
 
@@ -157,6 +188,19 @@ class NamespaceRef:
             user_id,
         )
 
+    def sub_level_sync_capacity(
+        self,
+        experience_name: str,
+        capacity: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> SubLevelSyncCapacityByUserId:
+        return SubLevelSyncCapacityByUserId(
+            self.namespace_name,
+            experience_name,
+            capacity,
+            user_id,
+        )
+
     def verify_rank(
         self,
         experience_name: str,
@@ -164,6 +208,7 @@ class NamespaceRef:
         property_id: str,
         rank_value: Optional[int] = None,
         multiply_value_specifying_quantity: Optional[bool] = None,
+        use_effective_rank: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> VerifyRankByUserId:
         return VerifyRankByUserId(
@@ -173,6 +218,7 @@ class NamespaceRef:
             property_id,
             rank_value,
             multiply_value_specifying_quantity,
+            use_effective_rank,
             user_id,
         )
 

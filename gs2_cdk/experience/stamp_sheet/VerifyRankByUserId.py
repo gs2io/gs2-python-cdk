@@ -27,6 +27,7 @@ class VerifyRankByUserId(VerifyAction):
         property_id: str,
         rank_value: Optional[int] = None,
         multiply_value_specifying_quantity: Optional[bool] = None,
+        use_effective_rank: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -37,6 +38,7 @@ class VerifyRankByUserId(VerifyAction):
         properties["propertyId"] = property_id
         properties["rankValue"] = rank_value
         properties["multiplyValueSpecifyingQuantity"] = multiply_value_specifying_quantity
+        properties["useEffectiveRank"] = use_effective_rank
         properties["userId"] = user_id
 
         super().__init__(

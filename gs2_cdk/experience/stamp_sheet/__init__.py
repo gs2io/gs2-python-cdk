@@ -16,7 +16,10 @@ from .SetExperienceByUserId import SetExperienceByUserId
 from .AddRankCapByUserId import AddRankCapByUserId
 from .SetRankCapByUserId import SetRankCapByUserId
 from .MultiplyAcquireActionsByUserId import MultiplyAcquireActionsByUserId
+from .AddLevelSyncCapacityByUserId import AddLevelSyncCapacityByUserId
+from .SetLevelSyncCapacityByUserId import SetLevelSyncCapacityByUserId
 from .SubExperienceByUserId import SubExperienceByUserId
 from .SubRankCapByUserId import SubRankCapByUserId
+from .SubLevelSyncCapacityByUserId import SubLevelSyncCapacityByUserId
 from .VerifyRankByUserId import VerifyRankByUserId
 from .VerifyRankCapByUserId import VerifyRankCapByUserId
