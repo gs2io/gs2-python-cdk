@@ -11,6 +11,8 @@
 # on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
+from .DeleteGlobalRankingReceivedRewardByUserId import DeleteGlobalRankingReceivedRewardByUserId
+from .DeleteClusterRankingReceivedRewardByUserId import DeleteClusterRankingReceivedRewardByUserId
 from .CreateGlobalRankingReceivedRewardByUserId import CreateGlobalRankingReceivedRewardByUserId
 from .CreateClusterRankingReceivedRewardByUserId import CreateClusterRankingReceivedRewardByUserId
 from .VerifyGlobalRankingScoreByUserId import VerifyGlobalRankingScoreByUserId

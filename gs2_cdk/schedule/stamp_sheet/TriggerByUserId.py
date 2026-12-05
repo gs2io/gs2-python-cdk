@@ -26,6 +26,8 @@ class TriggerByUserId(AcquireAction):
         trigger_strategy: str,
         ttl: Optional[int] = None,
         event_id: Optional[str] = None,
+        triggered_at: Optional[int] = None,
+        expires_at: Optional[int] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -35,6 +37,8 @@ class TriggerByUserId(AcquireAction):
         properties["triggerStrategy"] = trigger_strategy
         properties["ttl"] = ttl
         properties["eventId"] = event_id
+        properties["triggeredAt"] = triggered_at
+        properties["expiresAt"] = expires_at
         properties["userId"] = user_id
 
         super().__init__(

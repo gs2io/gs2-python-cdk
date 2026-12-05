@@ -26,6 +26,7 @@ class CreateAwaitByUserId(AcquireAction):
         rate_name: str,
         count: Optional[int] = None,
         config: Optional[List[Config]] = None,
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -34,6 +35,7 @@ class CreateAwaitByUserId(AcquireAction):
         properties["rateName"] = rate_name
         properties["count"] = count
         properties["config"] = config
+        properties["revertAcquireActions"] = revert_acquire_actions
         properties["userId"] = user_id
 
         super().__init__(

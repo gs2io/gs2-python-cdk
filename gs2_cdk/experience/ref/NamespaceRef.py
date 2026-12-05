@@ -55,6 +55,7 @@ class NamespaceRef:
         property_id: str,
         experience_value: Optional[int] = None,
         truncate_experience_when_rank_up: Optional[bool] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AddExperienceByUserId:
         return AddExperienceByUserId(
@@ -63,6 +64,7 @@ class NamespaceRef:
             property_id,
             experience_value,
             truncate_experience_when_rank_up,
+            ignore_buff,
             user_id,
         )
 
@@ -163,6 +165,7 @@ class NamespaceRef:
         experience_name: str,
         property_id: str,
         experience_value: Optional[int] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> SubExperienceByUserId:
         return SubExperienceByUserId(
@@ -170,6 +173,7 @@ class NamespaceRef:
             experience_name,
             property_id,
             experience_value,
+            ignore_buff,
             user_id,
         )
 

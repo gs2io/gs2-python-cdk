@@ -40,12 +40,14 @@ class SimpleItemModelRef:
     def acquire_simple_items(
         self,
         acquire_counts: List[AcquireCount],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireSimpleItemsByUserId:
         return AcquireSimpleItemsByUserId(
             self.namespace_name,
             self.inventory_name,
             acquire_counts,
+            ignore_buff,
             user_id,
         )
 
@@ -64,12 +66,14 @@ class SimpleItemModelRef:
     def consume_simple_items(
         self,
         consume_counts: List[ConsumeCount],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeSimpleItemsByUserId:
         return ConsumeSimpleItemsByUserId(
             self.namespace_name,
             self.inventory_name,
             consume_counts,
+            ignore_buff,
             user_id,
         )
 

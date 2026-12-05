@@ -81,6 +81,7 @@ class InventoryModelRef:
         expires_at: Optional[int] = None,
         create_new_item_set: Optional[bool] = None,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireItemSetByUserId:
         return AcquireItemSetByUserId(
@@ -91,6 +92,7 @@ class InventoryModelRef:
             expires_at,
             create_new_item_set,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 
@@ -147,6 +149,7 @@ class InventoryModelRef:
         item_name: str,
         consume_count: int,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeItemSetByUserId:
         return ConsumeItemSetByUserId(
@@ -155,6 +158,7 @@ class InventoryModelRef:
             item_name,
             consume_count,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 

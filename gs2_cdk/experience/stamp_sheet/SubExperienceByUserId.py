@@ -25,6 +25,7 @@ class SubExperienceByUserId(ConsumeAction):
         experience_name: str,
         property_id: str,
         experience_value: Optional[int] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -33,6 +34,7 @@ class SubExperienceByUserId(ConsumeAction):
         properties["experienceName"] = experience_name
         properties["propertyId"] = property_id
         properties["experienceValue"] = experience_value
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

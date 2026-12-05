@@ -25,6 +25,7 @@ class AcquireSimpleItemsByUserId(AcquireAction):
         namespace_name: str,
         inventory_name: str,
         acquire_counts: List[AcquireCount],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -32,6 +33,7 @@ class AcquireSimpleItemsByUserId(AcquireAction):
         properties["namespaceName"] = namespace_name
         properties["inventoryName"] = inventory_name
         properties["acquireCounts"] = acquire_counts
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

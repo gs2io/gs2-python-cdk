@@ -26,6 +26,7 @@ class AddExperienceByUserId(AcquireAction):
         property_id: str,
         experience_value: Optional[int] = None,
         truncate_experience_when_rank_up: Optional[bool] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -35,6 +36,7 @@ class AddExperienceByUserId(AcquireAction):
         properties["propertyId"] = property_id
         properties["experienceValue"] = experience_value
         properties["truncateExperienceWhenRankUp"] = truncate_experience_when_rank_up
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

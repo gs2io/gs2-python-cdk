@@ -25,6 +25,7 @@ class WithdrawByUserId(ConsumeAction):
         slot: int,
         withdraw_count: int,
         paid_only: Optional[bool] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -33,6 +34,7 @@ class WithdrawByUserId(ConsumeAction):
         properties["slot"] = slot
         properties["withdrawCount"] = withdraw_count
         properties["paidOnly"] = paid_only
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

@@ -12,5 +12,6 @@
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
 from .SendMessageByUserId import SendMessageByUserId
+from .CloseMessageByUserId import CloseMessageByUserId
 from .OpenMessageByUserId import OpenMessageByUserId
 from .DeleteMessageByUserId import DeleteMessageByUserId

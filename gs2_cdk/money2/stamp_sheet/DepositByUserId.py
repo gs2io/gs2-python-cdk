@@ -25,6 +25,7 @@ class DepositByUserId(AcquireAction):
         namespace_name: str,
         slot: int,
         deposit_transactions: List[DepositTransaction],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -32,6 +33,7 @@ class DepositByUserId(AcquireAction):
         properties["namespaceName"] = namespace_name
         properties["slot"] = slot
         properties["depositTransactions"] = deposit_transactions
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

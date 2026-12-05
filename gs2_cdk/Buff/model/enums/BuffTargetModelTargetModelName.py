@@ -20,6 +20,7 @@ class BuffTargetModelTargetModelName:
     GS2_EXCHANGE_INCREMENTAL_RATE_MODEL: 'BuffTargetModelTargetModelName'
     GS2_EXCHANGE_RATE_MODEL: 'BuffTargetModelTargetModelName'
     GS2_EXPERIENCE_EXPERIENCE_MODEL: 'BuffTargetModelTargetModelName'
+    GS2_EXPERIENCE_LEVEL_SYNC: 'BuffTargetModelTargetModelName'
     GS2_EXPERIENCE_STATUS: 'BuffTargetModelTargetModelName'
     GS2_FORMATION_MOLD: 'BuffTargetModelTargetModelName'
     GS2_IDLE_CATEGORY_MODEL: 'BuffTargetModelTargetModelName'
@@ -54,6 +55,7 @@ class BuffTargetModelTargetModelName:
 BuffTargetModelTargetModelName.GS2_EXCHANGE_INCREMENTAL_RATE_MODEL = BuffTargetModelTargetModelName("Gs2Exchange:IncrementalRateModel")
 BuffTargetModelTargetModelName.GS2_EXCHANGE_RATE_MODEL = BuffTargetModelTargetModelName("Gs2Exchange:RateModel")
 BuffTargetModelTargetModelName.GS2_EXPERIENCE_EXPERIENCE_MODEL = BuffTargetModelTargetModelName("Gs2Experience:ExperienceModel")
+BuffTargetModelTargetModelName.GS2_EXPERIENCE_LEVEL_SYNC = BuffTargetModelTargetModelName("Gs2Experience:LevelSync")
 BuffTargetModelTargetModelName.GS2_EXPERIENCE_STATUS = BuffTargetModelTargetModelName("Gs2Experience:Status")
 BuffTargetModelTargetModelName.GS2_FORMATION_MOLD = BuffTargetModelTargetModelName("Gs2Formation:Mold")
 BuffTargetModelTargetModelName.GS2_IDLE_CATEGORY_MODEL = BuffTargetModelTargetModelName("Gs2Idle:CategoryModel")

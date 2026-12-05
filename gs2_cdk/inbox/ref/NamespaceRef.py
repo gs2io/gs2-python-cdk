@@ -19,6 +19,7 @@ from .GlobalMessageRef import GlobalMessageRef
 from ..stamp_sheet.SendMessageByUserId import SendMessageByUserId
 from ...core.model import AcquireAction
 from ..model.TimeSpan import TimeSpan
+from ..stamp_sheet.CloseMessageByUserId import CloseMessageByUserId
 from ..stamp_sheet.OpenMessageByUserId import OpenMessageByUserId
 from ..stamp_sheet.DeleteMessageByUserId import DeleteMessageByUserId
 
@@ -55,6 +56,17 @@ class NamespaceRef:
             read_acquire_actions,
             expires_at,
             expires_time_span,
+            user_id,
+        )
+
+    def close_message(
+        self,
+        message_name: Optional[str] = None,
+        user_id: Optional[str] = "#{userId}",
+    ) -> CloseMessageByUserId:
+        return CloseMessageByUserId(
+            self.namespace_name,
+            message_name,
             user_id,
         )
 

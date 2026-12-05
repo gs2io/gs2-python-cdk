@@ -18,9 +18,9 @@ from ...core.func import GetAttr, Join
 from .MissionGroupModelRef import MissionGroupModelRef
 from .CounterModelRef import CounterModelRef
 from ..stamp_sheet.RevertReceiveByUserId import RevertReceiveByUserId
+from ..stamp_sheet.BatchRevertReceiveByUserId import BatchRevertReceiveByUserId
 from ..stamp_sheet.IncreaseCounterByUserId import IncreaseCounterByUserId
 from ..stamp_sheet.SetCounterByUserId import SetCounterByUserId
-from ..model.ScopedValue import ScopedValue
 from ..stamp_sheet.ReceiveByUserId import ReceiveByUserId
 from ..stamp_sheet.BatchReceiveByUserId import BatchReceiveByUserId
 from ..stamp_sheet.DecreaseCounterByUserId import DecreaseCounterByUserId
@@ -66,6 +66,19 @@ class NamespaceRef:
             self.namespace_name,
             mission_group_name,
             mission_task_name,
+            user_id,
+        )
+
+    def batch_revert_receive(
+        self,
+        mission_group_name: str,
+        mission_task_names: List[str],
+        user_id: Optional[str] = "#{userId}",
+    ) -> BatchRevertReceiveByUserId:
+        return BatchRevertReceiveByUserId(
+            self.namespace_name,
+            mission_group_name,
+            mission_task_names,
             user_id,
         )
 

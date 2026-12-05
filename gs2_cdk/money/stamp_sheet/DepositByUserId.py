@@ -25,6 +25,7 @@ class DepositByUserId(AcquireAction):
         slot: int,
         price: float,
         count: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -33,6 +34,7 @@ class DepositByUserId(AcquireAction):
         properties["slot"] = slot
         properties["price"] = price
         properties["count"] = count
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

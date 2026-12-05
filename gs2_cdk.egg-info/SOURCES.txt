@@ -415,6 +415,7 @@ src/gs2_cdk/inbox/ref/GlobalMessageRef.py
 src/gs2_cdk/inbox/ref/MasterDataVersionRef.py
 src/gs2_cdk/inbox/ref/NamespaceRef.py
 src/gs2_cdk/inbox/ref/__init__.py
+src/gs2_cdk/inbox/stamp_sheet/CloseMessageByUserId.py
 src/gs2_cdk/inbox/stamp_sheet/DeleteMessageByUserId.py
 src/gs2_cdk/inbox/stamp_sheet/OpenMessageByUserId.py
 src/gs2_cdk/inbox/stamp_sheet/SendMessageByUserId.py
@@ -646,6 +647,7 @@ src/gs2_cdk/mission/ref/MissionTaskModelRef.py
 src/gs2_cdk/mission/ref/NamespaceRef.py
 src/gs2_cdk/mission/ref/__init__.py
 src/gs2_cdk/mission/stamp_sheet/BatchReceiveByUserId.py
+src/gs2_cdk/mission/stamp_sheet/BatchRevertReceiveByUserId.py
 src/gs2_cdk/mission/stamp_sheet/DecreaseCounterByUserId.py
 src/gs2_cdk/mission/stamp_sheet/IncreaseCounterByUserId.py
 src/gs2_cdk/mission/stamp_sheet/ReceiveByUserId.py
@@ -784,6 +786,8 @@ src/gs2_cdk/ranking2/ref/SubscribeRankingModelRef.py
 src/gs2_cdk/ranking2/ref/__init__.py
 src/gs2_cdk/ranking2/stamp_sheet/CreateClusterRankingReceivedRewardByUserId.py
 src/gs2_cdk/ranking2/stamp_sheet/CreateGlobalRankingReceivedRewardByUserId.py
+src/gs2_cdk/ranking2/stamp_sheet/DeleteClusterRankingReceivedRewardByUserId.py
+src/gs2_cdk/ranking2/stamp_sheet/DeleteGlobalRankingReceivedRewardByUserId.py
 src/gs2_cdk/ranking2/stamp_sheet/VerifyClusterRankingScoreByUserId.py
 src/gs2_cdk/ranking2/stamp_sheet/VerifyGlobalRankingScoreByUserId.py
 src/gs2_cdk/ranking2/stamp_sheet/VerifySubscribeRankingScoreByUserId.py
@@ -920,6 +924,7 @@ src/gs2_cdk/skill_tree/ref/NamespaceRef.py
 src/gs2_cdk/skill_tree/ref/NodeModelRef.py
 src/gs2_cdk/skill_tree/ref/__init__.py
 src/gs2_cdk/skill_tree/stamp_sheet/MarkReleaseByUserId.py
+src/gs2_cdk/skill_tree/stamp_sheet/MarkResetByUserId.py
 src/gs2_cdk/skill_tree/stamp_sheet/MarkRestrainByUserId.py
 src/gs2_cdk/skill_tree/stamp_sheet/VerifyStatusByUserId.py
 src/gs2_cdk/skill_tree/stamp_sheet/__init__.py

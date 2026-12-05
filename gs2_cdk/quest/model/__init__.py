@@ -21,6 +21,9 @@ from .QuestGroupModel import QuestGroupModel
 from .options.QuestGroupModelOptions import QuestGroupModelOptions
 from .QuestModel import QuestModel
 from .options.QuestModelOptions import QuestModelOptions
+from .enums.QuestModelFailedAcquireActionsMode import QuestModelFailedAcquireActionsMode
+from .options.QuestModelFailedAcquireActionsModeIsFixedOptions import QuestModelFailedAcquireActionsModeIsFixedOptions
+from .options.QuestModelFailedAcquireActionsModeIsRevertOptions import QuestModelFailedAcquireActionsModeIsRevertOptions
 from .VerifyActionResult import VerifyActionResult
 from .options.VerifyActionResultOptions import VerifyActionResultOptions
 from .ConsumeActionResult import ConsumeActionResult

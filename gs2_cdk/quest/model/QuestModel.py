@@ -18,11 +18,15 @@ from .Contents import Contents
 from ...core.model import VerifyAction
 from ...core.model import ConsumeAction
 from .options.QuestModelOptions import QuestModelOptions
+from .options.QuestModelFailedAcquireActionsModeIsFixedOptions import QuestModelFailedAcquireActionsModeIsFixedOptions
+from .options.QuestModelFailedAcquireActionsModeIsRevertOptions import QuestModelFailedAcquireActionsModeIsRevertOptions
+from .enums.QuestModelFailedAcquireActionsMode import QuestModelFailedAcquireActionsMode
 
 
 class QuestModel:
     name: str
     contents: List[Contents]
+    failed_acquire_actions_mode: QuestModelFailedAcquireActionsMode
     metadata: Optional[str] = None
     challenge_period_event_id: Optional[str] = None
     first_complete_acquire_actions: Optional[List[AcquireAction]] = None
@@ -35,10 +39,12 @@ class QuestModel:
         self,
         name: str,
         contents: List[Contents],
+        failed_acquire_actions_mode: QuestModelFailedAcquireActionsMode,
         options: Optional[QuestModelOptions] = QuestModelOptions(),
     ):
         self.name = name
         self.contents = contents
+        self.failed_acquire_actions_mode = failed_acquire_actions_mode
         self.metadata = options.metadata if options.metadata else None
         self.challenge_period_event_id = options.challenge_period_event_id if options.challenge_period_event_id else None
         self.first_complete_acquire_actions = options.first_complete_acquire_actions if options.first_complete_acquire_actions else None
@@ -46,6 +52,48 @@ class QuestModel:
         self.consume_actions = options.consume_actions if options.consume_actions else None
         self.failed_acquire_actions = options.failed_acquire_actions if options.failed_acquire_actions else None
         self.premise_quest_names = options.premise_quest_names if options.premise_quest_names else None
+
+    @staticmethod
+    def failed_acquire_actions_mode_is_fixed(
+        name: str,
+        contents: List[Contents],
+        options: Optional[QuestModelFailedAcquireActionsModeIsFixedOptions] = QuestModelFailedAcquireActionsModeIsFixedOptions(),
+    ) -> QuestModel:
+        return QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.FIXED,
+            QuestModelOptions(
+                options.metadata,
+                options.challenge_period_event_id,
+                options.first_complete_acquire_actions,
+                options.verify_actions,
+                options.consume_actions,
+                options.failed_acquire_actions,
+                options.premise_quest_names,
+            ),
+        )
+
+    @staticmethod
+    def failed_acquire_actions_mode_is_revert(
+        name: str,
+        contents: List[Contents],
+        options: Optional[QuestModelFailedAcquireActionsModeIsRevertOptions] = QuestModelFailedAcquireActionsModeIsRevertOptions(),
+    ) -> QuestModel:
+        return QuestModel(
+            name,
+            contents,
+            QuestModelFailedAcquireActionsMode.REVERT,
+            QuestModelOptions(
+                options.metadata,
+                options.challenge_period_event_id,
+                options.first_complete_acquire_actions,
+                options.verify_actions,
+                options.consume_actions,
+                options.failed_acquire_actions,
+                options.premise_quest_names,
+            ),
+        )
 
     def properties(
         self,
@@ -82,6 +130,8 @@ class QuestModel:
                 )
                 for v in self.consume_actions
             ]
+        if self.failed_acquire_actions_mode is not None:
+            properties["failedAcquireActionsMode"] = self.failed_acquire_actions_mode.value
         if self.failed_acquire_actions is not None:
             properties["failedAcquireActions"] = [
                 v.properties(

@@ -88,6 +88,7 @@ class NamespaceRef:
         rate_name: str,
         count: Optional[int] = None,
         config: Optional[List[Config]] = None,
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> CreateAwaitByUserId:
         return CreateAwaitByUserId(
@@ -95,6 +96,7 @@ class NamespaceRef:
             rate_name,
             count,
             config,
+            revert_acquire_actions,
             user_id,
         )
 

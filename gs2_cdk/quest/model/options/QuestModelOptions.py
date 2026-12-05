@@ -17,6 +17,7 @@ from ....core.model import AcquireAction
 from ..Contents import Contents
 from ....core.model import VerifyAction
 from ....core.model import ConsumeAction
+from ..enums.QuestModelFailedAcquireActionsMode import QuestModelFailedAcquireActionsMode
 
 
 class QuestModelOptions:

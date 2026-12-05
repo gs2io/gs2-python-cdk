@@ -45,6 +45,7 @@ class NamespaceRef:
         quest_model_id: str,
         force: Optional[bool] = None,
         config: Optional[List[Config]] = None,
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> CreateProgressByUserId:
         return CreateProgressByUserId(
@@ -52,6 +53,7 @@ class NamespaceRef:
             quest_model_id,
             force,
             config,
+            revert_acquire_actions,
             user_id,
         )
 

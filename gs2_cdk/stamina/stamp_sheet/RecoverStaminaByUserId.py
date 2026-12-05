@@ -24,6 +24,7 @@ class RecoverStaminaByUserId(AcquireAction):
         namespace_name: str,
         stamina_name: str,
         recover_value: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -31,6 +32,7 @@ class RecoverStaminaByUserId(AcquireAction):
         properties["namespaceName"] = namespace_name
         properties["staminaName"] = stamina_name
         properties["recoverValue"] = recover_value
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

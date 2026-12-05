@@ -18,6 +18,8 @@ from ...core.func import GetAttr, Join
 from .GlobalRankingModelRef import GlobalRankingModelRef
 from .SubscribeRankingModelRef import SubscribeRankingModelRef
 from .ClusterRankingModelRef import ClusterRankingModelRef
+from ..stamp_sheet.DeleteGlobalRankingReceivedRewardByUserId import DeleteGlobalRankingReceivedRewardByUserId
+from ..stamp_sheet.DeleteClusterRankingReceivedRewardByUserId import DeleteClusterRankingReceivedRewardByUserId
 from ..stamp_sheet.CreateGlobalRankingReceivedRewardByUserId import CreateGlobalRankingReceivedRewardByUserId
 from ..stamp_sheet.CreateClusterRankingReceivedRewardByUserId import CreateClusterRankingReceivedRewardByUserId
 from ..stamp_sheet.VerifyGlobalRankingScoreByUserId import VerifyGlobalRankingScoreByUserId
@@ -59,6 +61,34 @@ class NamespaceRef:
         return ClusterRankingModelRef(
             self.namespace_name,
             ranking_name,
+        )
+
+    def delete_global_ranking_received_reward(
+        self,
+        ranking_name: str,
+        season: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> DeleteGlobalRankingReceivedRewardByUserId:
+        return DeleteGlobalRankingReceivedRewardByUserId(
+            self.namespace_name,
+            ranking_name,
+            season,
+            user_id,
+        )
+
+    def delete_cluster_ranking_received_reward(
+        self,
+        ranking_name: str,
+        cluster_name: str,
+        season: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> DeleteClusterRankingReceivedRewardByUserId:
+        return DeleteClusterRankingReceivedRewardByUserId(
+            self.namespace_name,
+            ranking_name,
+            cluster_name,
+            season,
+            user_id,
         )
 
     def create_global_ranking_received_reward(

@@ -49,12 +49,14 @@ class NamespaceRef:
         self,
         slot: int,
         deposit_transactions: List[DepositTransaction],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> DepositByUserId:
         return DepositByUserId(
             self.namespace_name,
             slot,
             deposit_transactions,
+            ignore_buff,
             user_id,
         )
 
@@ -63,6 +65,7 @@ class NamespaceRef:
         slot: int,
         withdraw_count: int,
         paid_only: Optional[bool] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> WithdrawByUserId:
         return WithdrawByUserId(
@@ -70,6 +73,7 @@ class NamespaceRef:
             slot,
             withdraw_count,
             paid_only,
+            ignore_buff,
             user_id,
         )
 

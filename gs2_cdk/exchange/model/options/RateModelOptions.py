@@ -17,6 +17,7 @@ from ....core.model import VerifyAction
 from ....core.model import ConsumeAction
 from ....core.model import AcquireAction
 from ..enums.RateModelTimingType import RateModelTimingType
+from ..enums.RateModelCancelMode import RateModelCancelMode
 
 
 class RateModelOptions:
@@ -25,6 +26,8 @@ class RateModelOptions:
     consume_actions: Optional[List[ConsumeAction]]
     lock_time: Optional[int]
     acquire_actions: Optional[List[AcquireAction]]
+    cancel_mode: Optional[RateModelCancelMode]
+    cancel_acquire_actions: Optional[List[AcquireAction]]
     
     def __init__(
         self,
@@ -33,10 +36,14 @@ class RateModelOptions:
         consume_actions: Optional[List[ConsumeAction]] = None,
         lock_time: Optional[int] = None,
         acquire_actions: Optional[List[AcquireAction]] = None,
+        cancel_mode: Optional[RateModelCancelMode] = None,
+        cancel_acquire_actions: Optional[List[AcquireAction]] = None,
     ):
         self.metadata = metadata
         self.verify_actions = verify_actions
         self.consume_actions = consume_actions
         self.lock_time = lock_time
         self.acquire_actions = acquire_actions
+        self.cancel_mode = cancel_mode
+        self.cancel_acquire_actions = cancel_acquire_actions
 

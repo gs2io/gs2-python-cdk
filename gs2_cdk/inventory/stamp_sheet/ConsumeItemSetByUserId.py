@@ -26,6 +26,7 @@ class ConsumeItemSetByUserId(ConsumeAction):
         item_name: str,
         consume_count: int,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -35,6 +36,7 @@ class ConsumeItemSetByUserId(ConsumeAction):
         properties["itemName"] = item_name
         properties["consumeCount"] = consume_count
         properties["itemSetName"] = item_set_name
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

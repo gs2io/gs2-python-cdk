@@ -16,8 +16,12 @@ from .options.NamespaceOptions import NamespaceOptions
 from .RateModel import RateModel
 from .options.RateModelOptions import RateModelOptions
 from .enums.RateModelTimingType import RateModelTimingType
+from .enums.RateModelCancelMode import RateModelCancelMode
 from .options.RateModelTimingTypeIsImmediateOptions import RateModelTimingTypeIsImmediateOptions
 from .options.RateModelTimingTypeIsAwaitOptions import RateModelTimingTypeIsAwaitOptions
+from .options.RateModelCancelModeIsDisabledOptions import RateModelCancelModeIsDisabledOptions
+from .options.RateModelCancelModeIsFixedOptions import RateModelCancelModeIsFixedOptions
+from .options.RateModelCancelModeIsRevertOptions import RateModelCancelModeIsRevertOptions
 from .IncrementalRateModel import IncrementalRateModel
 from .options.IncrementalRateModelOptions import IncrementalRateModelOptions
 from .enums.IncrementalRateModelCalculateType import IncrementalRateModelCalculateType

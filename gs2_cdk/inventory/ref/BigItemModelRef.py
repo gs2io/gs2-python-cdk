@@ -39,6 +39,7 @@ class BigItemModelRef:
     def acquire_big_item(
         self,
         acquire_count: str,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireBigItemByUserId:
         return AcquireBigItemByUserId(
@@ -46,6 +47,7 @@ class BigItemModelRef:
             self.inventory_name,
             self.item_name,
             acquire_count,
+            ignore_buff,
             user_id,
         )
 
@@ -65,6 +67,7 @@ class BigItemModelRef:
     def consume_big_item(
         self,
         consume_count: str,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeBigItemByUserId:
         return ConsumeBigItemByUserId(
@@ -72,6 +75,7 @@ class BigItemModelRef:
             self.inventory_name,
             self.item_name,
             consume_count,
+            ignore_buff,
             user_id,
         )
 

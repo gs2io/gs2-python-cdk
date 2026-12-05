@@ -37,6 +37,8 @@ class NamespaceRef:
         trigger_strategy: str,
         ttl: Optional[int] = None,
         event_id: Optional[str] = None,
+        triggered_at: Optional[int] = None,
+        expires_at: Optional[int] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> TriggerByUserId:
         return TriggerByUserId(
@@ -45,6 +47,8 @@ class NamespaceRef:
             trigger_strategy,
             ttl,
             event_id,
+            triggered_at,
+            expires_at,
             user_id,
         )
 

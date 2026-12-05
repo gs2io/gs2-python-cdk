@@ -25,6 +25,7 @@ class AcquireBigItemByUserId(AcquireAction):
         inventory_name: str,
         item_name: str,
         acquire_count: str,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -33,6 +34,7 @@ class AcquireBigItemByUserId(AcquireAction):
         properties["inventoryName"] = inventory_name
         properties["itemName"] = item_name
         properties["acquireCount"] = acquire_count
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

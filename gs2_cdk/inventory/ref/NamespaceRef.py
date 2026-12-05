@@ -109,6 +109,7 @@ class NamespaceRef:
         expires_at: Optional[int] = None,
         create_new_item_set: Optional[bool] = None,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireItemSetByUserId:
         return AcquireItemSetByUserId(
@@ -119,6 +120,7 @@ class NamespaceRef:
             expires_at,
             create_new_item_set,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 
@@ -177,12 +179,14 @@ class NamespaceRef:
         self,
         inventory_name: str,
         acquire_counts: List[AcquireCount],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireSimpleItemsByUserId:
         return AcquireSimpleItemsByUserId(
             self.namespace_name,
             inventory_name,
             acquire_counts,
+            ignore_buff,
             user_id,
         )
 
@@ -204,6 +208,7 @@ class NamespaceRef:
         inventory_name: str,
         item_name: str,
         acquire_count: str,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireBigItemByUserId:
         return AcquireBigItemByUserId(
@@ -211,6 +216,7 @@ class NamespaceRef:
             inventory_name,
             item_name,
             acquire_count,
+            ignore_buff,
             user_id,
         )
 
@@ -235,6 +241,7 @@ class NamespaceRef:
         item_name: str,
         consume_count: int,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeItemSetByUserId:
         return ConsumeItemSetByUserId(
@@ -243,6 +250,7 @@ class NamespaceRef:
             item_name,
             consume_count,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 
@@ -250,12 +258,14 @@ class NamespaceRef:
         self,
         inventory_name: str,
         consume_counts: List[ConsumeCount],
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeSimpleItemsByUserId:
         return ConsumeSimpleItemsByUserId(
             self.namespace_name,
             inventory_name,
             consume_counts,
+            ignore_buff,
             user_id,
         )
 
@@ -264,6 +274,7 @@ class NamespaceRef:
         inventory_name: str,
         item_name: str,
         consume_count: str,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeBigItemByUserId:
         return ConsumeBigItemByUserId(
@@ -271,6 +282,7 @@ class NamespaceRef:
             inventory_name,
             item_name,
             consume_count,
+            ignore_buff,
             user_id,
         )
 

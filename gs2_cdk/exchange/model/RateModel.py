@@ -19,7 +19,11 @@ from ...core.model import AcquireAction
 from .options.RateModelOptions import RateModelOptions
 from .options.RateModelTimingTypeIsImmediateOptions import RateModelTimingTypeIsImmediateOptions
 from .options.RateModelTimingTypeIsAwaitOptions import RateModelTimingTypeIsAwaitOptions
+from .options.RateModelCancelModeIsDisabledOptions import RateModelCancelModeIsDisabledOptions
+from .options.RateModelCancelModeIsFixedOptions import RateModelCancelModeIsFixedOptions
+from .options.RateModelCancelModeIsRevertOptions import RateModelCancelModeIsRevertOptions
 from .enums.RateModelTimingType import RateModelTimingType
+from .enums.RateModelCancelMode import RateModelCancelMode
 
 
 class RateModel:
@@ -30,6 +34,8 @@ class RateModel:
     consume_actions: Optional[List[ConsumeAction]] = None
     lock_time: Optional[int] = None
     acquire_actions: Optional[List[AcquireAction]] = None
+    cancel_mode: Optional[RateModelCancelMode] = None
+    cancel_acquire_actions: Optional[List[AcquireAction]] = None
 
     def __init__(
         self,
@@ -44,6 +50,8 @@ class RateModel:
         self.consume_actions = options.consume_actions if options.consume_actions else None
         self.lock_time = options.lock_time if options.lock_time else None
         self.acquire_actions = options.acquire_actions if options.acquire_actions else None
+        self.cancel_mode = options.cancel_mode if options.cancel_mode else None
+        self.cancel_acquire_actions = options.cancel_acquire_actions if options.cancel_acquire_actions else None
 
     @staticmethod
     def timing_type_is_immediate(
@@ -58,6 +66,7 @@ class RateModel:
                 options.verify_actions,
                 options.consume_actions,
                 options.acquire_actions,
+                options.cancel_acquire_actions,
             ),
         )
 
@@ -65,6 +74,7 @@ class RateModel:
     def timing_type_is_await(
         name: str,
         lock_time: int,
+        cancel_mode: RateModelCancelMode,
         options: Optional[RateModelTimingTypeIsAwaitOptions] = RateModelTimingTypeIsAwaitOptions(),
     ) -> RateModel:
         return RateModel(
@@ -72,10 +82,66 @@ class RateModel:
             RateModelTimingType.AWAIT,
             RateModelOptions(
                 lock_time,
+                cancel_mode,
                 options.metadata,
                 options.verify_actions,
                 options.consume_actions,
                 options.acquire_actions,
+                options.cancel_acquire_actions,
+            ),
+        )
+
+    @staticmethod
+    def cancel_mode_is_disabled(
+        name: str,
+        timing_type: RateModelTimingType,
+        options: Optional[RateModelCancelModeIsDisabledOptions] = RateModelCancelModeIsDisabledOptions(),
+    ) -> RateModel:
+        return RateModel(
+            name,
+            timing_type,
+            RateModelOptions(
+                options.metadata,
+                options.verify_actions,
+                options.consume_actions,
+                options.acquire_actions,
+                options.cancel_acquire_actions,
+            ),
+        )
+
+    @staticmethod
+    def cancel_mode_is_fixed(
+        name: str,
+        timing_type: RateModelTimingType,
+        options: Optional[RateModelCancelModeIsFixedOptions] = RateModelCancelModeIsFixedOptions(),
+    ) -> RateModel:
+        return RateModel(
+            name,
+            timing_type,
+            RateModelOptions(
+                options.metadata,
+                options.verify_actions,
+                options.consume_actions,
+                options.acquire_actions,
+                options.cancel_acquire_actions,
+            ),
+        )
+
+    @staticmethod
+    def cancel_mode_is_revert(
+        name: str,
+        timing_type: RateModelTimingType,
+        options: Optional[RateModelCancelModeIsRevertOptions] = RateModelCancelModeIsRevertOptions(),
+    ) -> RateModel:
+        return RateModel(
+            name,
+            timing_type,
+            RateModelOptions(
+                options.metadata,
+                options.verify_actions,
+                options.consume_actions,
+                options.acquire_actions,
+                options.cancel_acquire_actions,
             ),
         )
 
@@ -109,6 +175,14 @@ class RateModel:
                 v.properties(
                 )
                 for v in self.acquire_actions
+            ]
+        if self.cancel_mode is not None:
+            properties["cancelMode"] = self.cancel_mode.value
+        if self.cancel_acquire_actions is not None:
+            properties["cancelAcquireActions"] = [
+                v.properties(
+                )
+                for v in self.cancel_acquire_actions
             ]
 
         return properties

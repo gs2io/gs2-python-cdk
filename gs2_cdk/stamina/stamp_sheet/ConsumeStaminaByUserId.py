@@ -24,6 +24,7 @@ class ConsumeStaminaByUserId(ConsumeAction):
         namespace_name: str,
         stamina_name: str,
         consume_value: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -31,6 +32,7 @@ class ConsumeStaminaByUserId(ConsumeAction):
         properties["namespaceName"] = namespace_name
         properties["staminaName"] = stamina_name
         properties["consumeValue"] = consume_value
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

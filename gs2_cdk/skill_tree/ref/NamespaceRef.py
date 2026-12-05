@@ -17,7 +17,7 @@ from typing import *
 from ...core.func import GetAttr, Join
 from .NodeModelRef import NodeModelRef
 from ..stamp_sheet.MarkReleaseByUserId import MarkReleaseByUserId
-from ..stamp_sheet.MarkRestrainByUserId import MarkRestrainByUserId
+from ..stamp_sheet.MarkResetByUserId import MarkResetByUserId
 from ..stamp_sheet.VerifyStatusByUserId import VerifyStatusByUserId
 
 
@@ -43,25 +43,25 @@ class NamespaceRef:
         self,
         property_id: str,
         node_model_names: List[str],
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> MarkReleaseByUserId:
         return MarkReleaseByUserId(
             self.namespace_name,
             property_id,
             node_model_names,
+            revert_acquire_actions,
             user_id,
         )
 
-    def mark_restrain(
+    def mark_reset(
         self,
         property_id: str,
-        node_model_names: List[str],
         user_id: Optional[str] = "#{userId}",
-    ) -> MarkRestrainByUserId:
-        return MarkRestrainByUserId(
+    ) -> MarkResetByUserId:
+        return MarkResetByUserId(
             self.namespace_name,
             property_id,
-            node_model_names,
             user_id,
         )
 

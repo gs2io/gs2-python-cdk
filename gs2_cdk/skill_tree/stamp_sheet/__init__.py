@@ -12,5 +12,5 @@
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
 from .MarkReleaseByUserId import MarkReleaseByUserId
-from .MarkRestrainByUserId import MarkRestrainByUserId
+from .MarkResetByUserId import MarkResetByUserId
 from .VerifyStatusByUserId import VerifyStatusByUserId

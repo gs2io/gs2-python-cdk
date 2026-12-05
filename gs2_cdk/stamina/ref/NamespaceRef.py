@@ -52,12 +52,14 @@ class NamespaceRef:
         self,
         stamina_name: str,
         recover_value: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> RecoverStaminaByUserId:
         return RecoverStaminaByUserId(
             self.namespace_name,
             stamina_name,
             recover_value,
+            ignore_buff,
             user_id,
         )
 
@@ -130,12 +132,14 @@ class NamespaceRef:
         self,
         stamina_name: str,
         consume_value: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeStaminaByUserId:
         return ConsumeStaminaByUserId(
             self.namespace_name,
             stamina_name,
             consume_value,
+            ignore_buff,
             user_id,
         )
 

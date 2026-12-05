@@ -12,6 +12,7 @@
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
 from .RevertReceiveByUserId import RevertReceiveByUserId
+from .BatchRevertReceiveByUserId import BatchRevertReceiveByUserId
 from .IncreaseCounterByUserId import IncreaseCounterByUserId
 from .SetCounterByUserId import SetCounterByUserId
 from .ReceiveByUserId import ReceiveByUserId

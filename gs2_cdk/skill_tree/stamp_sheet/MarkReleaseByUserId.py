@@ -24,6 +24,7 @@ class MarkReleaseByUserId(AcquireAction):
         namespace_name: str,
         property_id: str,
         node_model_names: List[str],
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -31,6 +32,7 @@ class MarkReleaseByUserId(AcquireAction):
         properties["namespaceName"] = namespace_name
         properties["propertyId"] = property_id
         properties["nodeModelNames"] = node_model_names
+        properties["revertAcquireActions"] = revert_acquire_actions
         properties["userId"] = user_id
 
         super().__init__(

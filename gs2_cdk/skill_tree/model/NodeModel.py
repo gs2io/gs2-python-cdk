@@ -15,32 +15,26 @@ from __future__ import annotations
 from typing import *
 from ...core.model import VerifyAction
 from ...core.model import ConsumeAction
-from ...core.model import AcquireAction
 from .options.NodeModelOptions import NodeModelOptions
 
 
 class NodeModel:
     name: str
     release_consume_actions: List[ConsumeAction]
-    restrain_return_rate: float
     metadata: Optional[str] = None
     release_verify_actions: Optional[List[VerifyAction]] = None
-    return_acquire_actions: Optional[List[AcquireAction]] = None
     premise_node_names: Optional[List[str]] = None
 
     def __init__(
         self,
         name: str,
         release_consume_actions: List[ConsumeAction],
-        restrain_return_rate: float,
         options: Optional[NodeModelOptions] = NodeModelOptions(),
     ):
         self.name = name
         self.release_consume_actions = release_consume_actions
-        self.restrain_return_rate = restrain_return_rate
         self.metadata = options.metadata if options.metadata else None
         self.release_verify_actions = options.release_verify_actions if options.release_verify_actions else None
-        self.return_acquire_actions = options.return_acquire_actions if options.return_acquire_actions else None
         self.premise_node_names = options.premise_node_names if options.premise_node_names else None
 
     def properties(
@@ -64,8 +58,6 @@ class NodeModel:
                 )
                 for v in self.release_consume_actions
             ]
-        if self.restrain_return_rate is not None:
-            properties["restrainReturnRate"] = self.restrain_return_rate
         if self.premise_node_names is not None:
             properties["premiseNodeNames"] = self.premise_node_names
 

@@ -35,6 +35,7 @@ class NamespaceRef:
         slot: int,
         price: float,
         count: int,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> DepositByUserId:
         return DepositByUserId(
@@ -42,6 +43,7 @@ class NamespaceRef:
             slot,
             price,
             count,
+            ignore_buff,
             user_id,
         )
 
@@ -61,6 +63,7 @@ class NamespaceRef:
         slot: int,
         count: int,
         paid_only: Optional[bool] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> WithdrawByUserId:
         return WithdrawByUserId(
@@ -68,6 +71,7 @@ class NamespaceRef:
             slot,
             count,
             paid_only,
+            ignore_buff,
             user_id,
         )
 

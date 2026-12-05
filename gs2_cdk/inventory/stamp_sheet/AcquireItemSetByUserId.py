@@ -28,6 +28,7 @@ class AcquireItemSetByUserId(AcquireAction):
         expires_at: Optional[int] = None,
         create_new_item_set: Optional[bool] = None,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -39,6 +40,7 @@ class AcquireItemSetByUserId(AcquireAction):
         properties["expiresAt"] = expires_at
         properties["createNewItemSet"] = create_new_item_set
         properties["itemSetName"] = item_set_name
+        properties["ignoreBuff"] = ignore_buff
         properties["userId"] = user_id
 
         super().__init__(

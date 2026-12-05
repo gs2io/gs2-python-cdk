@@ -45,6 +45,7 @@ class ItemModelRef:
         expires_at: Optional[int] = None,
         create_new_item_set: Optional[bool] = None,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> AcquireItemSetByUserId:
         return AcquireItemSetByUserId(
@@ -55,6 +56,7 @@ class ItemModelRef:
             expires_at,
             create_new_item_set,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 
@@ -107,6 +109,7 @@ class ItemModelRef:
         self,
         consume_count: int,
         item_set_name: Optional[str] = None,
+        ignore_buff: Optional[bool] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> ConsumeItemSetByUserId:
         return ConsumeItemSetByUserId(
@@ -115,6 +118,7 @@ class ItemModelRef:
             self.item_name,
             consume_count,
             item_set_name,
+            ignore_buff,
             user_id,
         )
 

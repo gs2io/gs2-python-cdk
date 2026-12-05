@@ -26,6 +26,7 @@ class CreateProgressByUserId(AcquireAction):
         quest_model_id: str,
         force: Optional[bool] = None,
         config: Optional[List[Config]] = None,
+        revert_acquire_actions: Optional[List[AcquireAction]] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
@@ -34,6 +35,7 @@ class CreateProgressByUserId(AcquireAction):
         properties["questModelId"] = quest_model_id
         properties["force"] = force
         properties["config"] = config
+        properties["revertAcquireActions"] = revert_acquire_actions
         properties["userId"] = user_id
 
         super().__init__(
