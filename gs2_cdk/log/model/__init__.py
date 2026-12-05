@@ -67,5 +67,15 @@ from .options.TraceOptions import TraceOptions
 from .MetricModel import MetricModel
 from .options.MetricModelOptions import MetricModelOptions
 from .enums.MetricModelType import MetricModelType
+from .ResourceFlowNode import ResourceFlowNode
+from .options.ResourceFlowNodeOptions import ResourceFlowNodeOptions
+from .enums.ResourceFlowNodeKind import ResourceFlowNodeKind
+from .ResourceFlowLink import ResourceFlowLink
+from .options.ResourceFlowLinkOptions import ResourceFlowLinkOptions
+from .ResourceFlowPivot import ResourceFlowPivot
+from .options.ResourceFlowPivotOptions import ResourceFlowPivotOptions
+from .enums.ResourceFlowPivotPivotType import ResourceFlowPivotPivotType
+from .ResourceFlowTrigger import ResourceFlowTrigger
+from .options.ResourceFlowTriggerOptions import ResourceFlowTriggerOptions
 from .InGameLogTag import InGameLogTag
 from .options.InGameLogTagOptions import InGameLogTagOptions
