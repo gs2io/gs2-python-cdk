@@ -50,6 +50,8 @@ from .enums.ScopedValueScopeType import ScopedValueScopeType
 from .enums.ScopedValueResetType import ScopedValueResetType
 from .options.ScopedValueScopeTypeIsResetTimingOptions import ScopedValueScopeTypeIsResetTimingOptions
 from .options.ScopedValueScopeTypeIsVerifyActionOptions import ScopedValueScopeTypeIsVerifyActionOptions
+from .CompletedMissionTask import CompletedMissionTask
+from .options.CompletedMissionTaskOptions import CompletedMissionTaskOptions
 from .TargetCounterModel import TargetCounterModel
 from .options.TargetCounterModelOptions import TargetCounterModelOptions
 from .enums.TargetCounterModelScopeType import TargetCounterModelScopeType

@@ -630,6 +630,7 @@ src/gs2_cdk/mega_field/ref/__init__.py
 src/gs2_cdk/mega_field/stamp_sheet/__init__.py
 src/gs2_cdk/mission/__init__.py
 src/gs2_cdk/mission/model/AcquireActionResult.py
+src/gs2_cdk/mission/model/CompletedMissionTask.py
 src/gs2_cdk/mission/model/ConsumeActionResult.py
 src/gs2_cdk/mission/model/CounterModel.py
 src/gs2_cdk/mission/model/CounterScopeModel.py
