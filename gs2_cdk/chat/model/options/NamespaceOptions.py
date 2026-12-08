@@ -30,6 +30,7 @@ class NamespaceOptions:
     transaction_setting_v2: Optional[TransactionSettingV2]
     allow_create_room: Optional[bool]
     message_life_time_days: Optional[int]
+    enable_backend_post_ban: Optional[bool]
     post_message_script: Optional[ScriptSetting]
     create_room_script: Optional[ScriptSetting]
     delete_room_script: Optional[ScriptSetting]
@@ -45,6 +46,7 @@ class NamespaceOptions:
         transaction_setting_v2: Optional[TransactionSettingV2] = None,
         allow_create_room: Optional[bool] = None,
         message_life_time_days: Optional[int] = None,
+        enable_backend_post_ban: Optional[bool] = None,
         post_message_script: Optional[ScriptSetting] = None,
         create_room_script: Optional[ScriptSetting] = None,
         delete_room_script: Optional[ScriptSetting] = None,
@@ -58,6 +60,7 @@ class NamespaceOptions:
         self.transaction_setting_v2 = transaction_setting_v2
         self.allow_create_room = allow_create_room
         self.message_life_time_days = message_life_time_days
+        self.enable_backend_post_ban = enable_backend_post_ban
         self.post_message_script = post_message_script
         self.create_room_script = create_room_script
         self.delete_room_script = delete_room_script

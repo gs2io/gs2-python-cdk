@@ -38,6 +38,7 @@ class Namespace(CdkResource):
     transaction_setting_v2: Optional[TransactionSettingV2] = None
     allow_create_room: Optional[bool] = None
     message_life_time_days: Optional[int] = None
+    enable_backend_post_ban: Optional[bool] = None
     post_message_script: Optional[ScriptSetting] = None
     create_room_script: Optional[ScriptSetting] = None
     delete_room_script: Optional[ScriptSetting] = None
@@ -63,6 +64,7 @@ class Namespace(CdkResource):
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
         self.allow_create_room = options.allow_create_room if options.allow_create_room else None
         self.message_life_time_days = options.message_life_time_days if options.message_life_time_days else None
+        self.enable_backend_post_ban = options.enable_backend_post_ban if options.enable_backend_post_ban else None
         self.post_message_script = options.post_message_script if options.post_message_script else None
         self.create_room_script = options.create_room_script if options.create_room_script else None
         self.delete_room_script = options.delete_room_script if options.delete_room_script else None
@@ -104,6 +106,8 @@ class Namespace(CdkResource):
             properties["AllowCreateRoom"] = self.allow_create_room
         if self.message_life_time_days is not None:
             properties["MessageLifeTimeDays"] = self.message_life_time_days
+        if self.enable_backend_post_ban is not None:
+            properties["EnableBackendPostBan"] = self.enable_backend_post_ban
         if self.post_message_script is not None:
             properties["PostMessageScript"] = self.post_message_script.properties(
             )
