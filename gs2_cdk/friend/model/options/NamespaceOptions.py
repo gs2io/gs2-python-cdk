@@ -28,6 +28,7 @@ class NamespaceOptions:
     # @deprecated
     transaction_setting: Optional[TransactionSetting]
     transaction_setting_v2: Optional[TransactionSettingV2]
+    enable_black_list_restriction: Optional[bool]
     follow_script: Optional[ScriptSetting]
     unfollow_script: Optional[ScriptSetting]
     send_request_script: Optional[ScriptSetting]
@@ -49,6 +50,7 @@ class NamespaceOptions:
         description: Optional[str] = None,
         transaction_setting: Optional[TransactionSetting] = None,
         transaction_setting_v2: Optional[TransactionSettingV2] = None,
+        enable_black_list_restriction: Optional[bool] = None,
         follow_script: Optional[ScriptSetting] = None,
         unfollow_script: Optional[ScriptSetting] = None,
         send_request_script: Optional[ScriptSetting] = None,
@@ -68,6 +70,7 @@ class NamespaceOptions:
         self.description = description
         self.transaction_setting = transaction_setting
         self.transaction_setting_v2 = transaction_setting_v2
+        self.enable_black_list_restriction = enable_black_list_restriction
         self.follow_script = follow_script
         self.unfollow_script = unfollow_script
         self.send_request_script = send_request_script

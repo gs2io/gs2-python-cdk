@@ -22,6 +22,7 @@ class Player:
     role_name: str
     attributes: Optional[List[Attribute]] = None
     deny_user_ids: Optional[List[str]] = None
+    black_list_hashes: Optional[str] = None
 
     def __init__(
         self,
@@ -33,6 +34,7 @@ class Player:
         self.role_name = role_name
         self.attributes = options.attributes if options.attributes else None
         self.deny_user_ids = options.deny_user_ids if options.deny_user_ids else None
+        self.black_list_hashes = options.black_list_hashes if options.black_list_hashes else None
 
     def properties(
         self,
@@ -51,5 +53,7 @@ class Player:
             properties["roleName"] = self.role_name
         if self.deny_user_ids is not None:
             properties["denyUserIds"] = self.deny_user_ids
+        if self.black_list_hashes is not None:
+            properties["blackListHashes"] = self.black_list_hashes
 
         return properties

@@ -19,12 +19,15 @@ from ..Attribute import Attribute
 class PlayerOptions:
     attributes: Optional[List[Attribute]]
     deny_user_ids: Optional[List[str]]
+    black_list_hashes: Optional[str]
     
     def __init__(
         self,
         attributes: Optional[List[Attribute]] = None,
         deny_user_ids: Optional[List[str]] = None,
+        black_list_hashes: Optional[str] = None,
     ):
         self.attributes = attributes
         self.deny_user_ids = deny_user_ids
+        self.black_list_hashes = black_list_hashes
 

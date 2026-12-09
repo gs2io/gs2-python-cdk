@@ -34,6 +34,7 @@ class Namespace(CdkResource):
     # @deprecated
     transaction_setting: Optional[TransactionSetting] = None
     transaction_setting_v2: Optional[TransactionSettingV2] = None
+    enable_black_list_restriction: Optional[bool] = None
     follow_script: Optional[ScriptSetting] = None
     unfollow_script: Optional[ScriptSetting] = None
     send_request_script: Optional[ScriptSetting] = None
@@ -65,6 +66,7 @@ class Namespace(CdkResource):
         self.description = options.description if options.description else None
         self.transaction_setting = options.transaction_setting if options.transaction_setting else None
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
+        self.enable_black_list_restriction = options.enable_black_list_restriction if options.enable_black_list_restriction else None
         self.follow_script = options.follow_script if options.follow_script else None
         self.unfollow_script = options.unfollow_script if options.unfollow_script else None
         self.send_request_script = options.send_request_script if options.send_request_script else None
@@ -110,6 +112,8 @@ class Namespace(CdkResource):
         if self.transaction_setting_v2 is not None:
             properties["TransactionSettingV2"] = self.transaction_setting_v2.properties(
             )
+        if self.enable_black_list_restriction is not None:
+            properties["EnableBlackListRestriction"] = self.enable_black_list_restriction
         if self.follow_script is not None:
             properties["FollowScript"] = self.follow_script.properties(
             )
