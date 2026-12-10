@@ -63,6 +63,7 @@ src/gs2_cdk/chat/model/CurrentMasterData.py
 src/gs2_cdk/chat/model/MobileNotificationMessage.py
 src/gs2_cdk/chat/model/Namespace.py
 src/gs2_cdk/chat/model/NotificationType.py
+src/gs2_cdk/chat/model/TimeSpan.py
 src/gs2_cdk/chat/model/TransactionSettingV2.py
 src/gs2_cdk/chat/model/__init__.py
 src/gs2_cdk/chat/ref/CategoryModelRef.py

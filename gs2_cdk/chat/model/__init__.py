@@ -18,6 +18,8 @@ from .options.CategoryModelOptions import CategoryModelOptions
 from .enums.CategoryModelRejectAccessTokenPost import CategoryModelRejectAccessTokenPost
 from .NotificationType import NotificationType
 from .options.NotificationTypeOptions import NotificationTypeOptions
+from .TimeSpan import TimeSpan
+from .options.TimeSpanOptions import TimeSpanOptions
 from .MobileNotificationMessage import MobileNotificationMessage
 from .options.MobileNotificationMessageOptions import MobileNotificationMessageOptions
 from .TransactionSettingV2 import TransactionSettingV2
