@@ -17,6 +17,7 @@ from typing import *
 from ...core.func import GetAttr, Join
 from .StaminaModelRef import StaminaModelRef
 from ..stamp_sheet.RecoverStaminaByUserId import RecoverStaminaByUserId
+from ..stamp_sheet.RecoverStaminaByRateByUserId import RecoverStaminaByRateByUserId
 from ..stamp_sheet.RaiseMaxValueByUserId import RaiseMaxValueByUserId
 from ..stamp_sheet.SetMaxValueByUserId import SetMaxValueByUserId
 from ..stamp_sheet.SetRecoverIntervalByUserId import SetRecoverIntervalByUserId
@@ -60,6 +61,19 @@ class NamespaceRef:
             stamina_name,
             recover_value,
             ignore_buff,
+            user_id,
+        )
+
+    def recover_stamina_by_rate(
+        self,
+        stamina_name: str,
+        recover_rate: int,
+        user_id: Optional[str] = "#{userId}",
+    ) -> RecoverStaminaByRateByUserId:
+        return RecoverStaminaByRateByUserId(
+            self.namespace_name,
+            stamina_name,
+            recover_rate,
             user_id,
         )
 

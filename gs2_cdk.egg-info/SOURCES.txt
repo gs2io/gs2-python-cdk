@@ -953,6 +953,7 @@ src/gs2_cdk/stamina/ref/__init__.py
 src/gs2_cdk/stamina/stamp_sheet/ConsumeStaminaByUserId.py
 src/gs2_cdk/stamina/stamp_sheet/DecreaseMaxValueByUserId.py
 src/gs2_cdk/stamina/stamp_sheet/RaiseMaxValueByUserId.py
+src/gs2_cdk/stamina/stamp_sheet/RecoverStaminaByRateByUserId.py
 src/gs2_cdk/stamina/stamp_sheet/RecoverStaminaByUserId.py
 src/gs2_cdk/stamina/stamp_sheet/SetMaxValueByUserId.py
 src/gs2_cdk/stamina/stamp_sheet/SetRecoverIntervalByUserId.py

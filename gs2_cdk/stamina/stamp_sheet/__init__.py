@@ -12,6 +12,7 @@
 # express or implied. See the License for the specific language governing
 # permissions and limitations under the License.
 from .RecoverStaminaByUserId import RecoverStaminaByUserId
+from .RecoverStaminaByRateByUserId import RecoverStaminaByRateByUserId
 from .RaiseMaxValueByUserId import RaiseMaxValueByUserId
 from .SetMaxValueByUserId import SetMaxValueByUserId
 from .SetRecoverIntervalByUserId import SetRecoverIntervalByUserId
