@@ -33,6 +33,7 @@ class NamespaceOptions:
     pass_script: Optional[ScriptSetting]
     error_script: Optional[ScriptSetting]
     lowest_state_machine_version: Optional[int]
+    allow_delete_status: Optional[bool]
     log_setting: Optional[LogSetting]
     
     def __init__(
@@ -45,6 +46,7 @@ class NamespaceOptions:
         pass_script: Optional[ScriptSetting] = None,
         error_script: Optional[ScriptSetting] = None,
         lowest_state_machine_version: Optional[int] = None,
+        allow_delete_status: Optional[bool] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
@@ -55,5 +57,6 @@ class NamespaceOptions:
         self.pass_script = pass_script
         self.error_script = error_script
         self.lowest_state_machine_version = lowest_state_machine_version
+        self.allow_delete_status = allow_delete_status
         self.log_setting = log_setting
 
