@@ -16,6 +16,7 @@ from typing import *
 
 from ...core.model import CdkResource, Stack
 from ...core.func import GetAttr
+from .LockoutSetting import LockoutSetting
 from ...core.model import TransactionSetting
 from .TransactionSettingV2 import TransactionSettingV2
 from ...core.model import LogSetting
@@ -31,6 +32,7 @@ class Namespace(CdkResource):
     stack: Stack
     name: str
     description: Optional[str] = None
+    lockout_setting: Optional[LockoutSetting] = None
     # @deprecated
     transaction_setting: Optional[TransactionSetting] = None
     transaction_setting_v2: Optional[TransactionSettingV2] = None
@@ -49,6 +51,7 @@ class Namespace(CdkResource):
         self.stack = stack
         self.name = name
         self.description = options.description if options.description else None
+        self.lockout_setting = options.lockout_setting if options.lockout_setting else None
         self.transaction_setting = options.transaction_setting if options.transaction_setting else None
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
         self.log_setting = options.log_setting if options.log_setting else None
@@ -76,6 +79,9 @@ class Namespace(CdkResource):
             properties["Name"] = self.name
         if self.description is not None:
             properties["Description"] = self.description
+        if self.lockout_setting is not None:
+            properties["LockoutSetting"] = self.lockout_setting.properties(
+            )
         if self.transaction_setting is not None:
             properties["TransactionSetting"] = self.transaction_setting.properties(
             )

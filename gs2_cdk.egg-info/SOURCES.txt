@@ -873,6 +873,7 @@ src/gs2_cdk/serial_key/__init__.py
 src/gs2_cdk/serial_key/model/CampaignModel.py
 src/gs2_cdk/serial_key/model/CurrentMasterData.py
 src/gs2_cdk/serial_key/model/IssueJob.py
+src/gs2_cdk/serial_key/model/LockoutSetting.py
 src/gs2_cdk/serial_key/model/Namespace.py
 src/gs2_cdk/serial_key/model/SerialKey.py
 src/gs2_cdk/serial_key/model/TransactionSettingV2.py

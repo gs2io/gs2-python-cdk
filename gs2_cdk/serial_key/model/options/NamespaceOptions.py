@@ -16,6 +16,7 @@ from typing import *
 
 from ....core.model import CdkResource, Stack
 from ....core.func import GetAttr
+from ..LockoutSetting import LockoutSetting
 from ....core.model import TransactionSetting
 from ..TransactionSettingV2 import TransactionSettingV2
 from ....core.model import LogSetting
@@ -23,6 +24,7 @@ from ....core.model import LogSetting
 
 class NamespaceOptions:
     description: Optional[str]
+    lockout_setting: Optional[LockoutSetting]
     # @deprecated
     transaction_setting: Optional[TransactionSetting]
     transaction_setting_v2: Optional[TransactionSettingV2]
@@ -31,11 +33,13 @@ class NamespaceOptions:
     def __init__(
         self,
         description: Optional[str] = None,
+        lockout_setting: Optional[LockoutSetting] = None,
         transaction_setting: Optional[TransactionSetting] = None,
         transaction_setting_v2: Optional[TransactionSettingV2] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
+        self.lockout_setting = lockout_setting
         self.transaction_setting = transaction_setting
         self.transaction_setting_v2 = transaction_setting_v2
         self.log_setting = log_setting
