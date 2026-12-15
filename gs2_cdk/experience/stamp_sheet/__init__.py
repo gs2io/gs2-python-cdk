@@ -20,6 +20,7 @@ from .AddLevelSyncCapacityByUserId import AddLevelSyncCapacityByUserId
 from .SetLevelSyncCapacityByUserId import SetLevelSyncCapacityByUserId
 from .SubExperienceByUserId import SubExperienceByUserId
 from .SubRankCapByUserId import SubRankCapByUserId
+from .DeleteStatusByUserId import DeleteStatusByUserId
 from .SubLevelSyncCapacityByUserId import SubLevelSyncCapacityByUserId
 from .VerifyRankByUserId import VerifyRankByUserId
 from .VerifyRankCapByUserId import VerifyRankCapByUserId

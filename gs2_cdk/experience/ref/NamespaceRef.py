@@ -26,6 +26,7 @@ from ..stamp_sheet.AddLevelSyncCapacityByUserId import AddLevelSyncCapacityByUse
 from ..stamp_sheet.SetLevelSyncCapacityByUserId import SetLevelSyncCapacityByUserId
 from ..stamp_sheet.SubExperienceByUserId import SubExperienceByUserId
 from ..stamp_sheet.SubRankCapByUserId import SubRankCapByUserId
+from ..stamp_sheet.DeleteStatusByUserId import DeleteStatusByUserId
 from ..stamp_sheet.SubLevelSyncCapacityByUserId import SubLevelSyncCapacityByUserId
 from ..stamp_sheet.VerifyRankByUserId import VerifyRankByUserId
 from ..stamp_sheet.VerifyRankCapByUserId import VerifyRankCapByUserId
@@ -189,6 +190,19 @@ class NamespaceRef:
             experience_name,
             property_id,
             rank_cap_value,
+            user_id,
+        )
+
+    def delete_status(
+        self,
+        experience_name: str,
+        property_id: str,
+        user_id: Optional[str] = "#{userId}",
+    ) -> DeleteStatusByUserId:
+        return DeleteStatusByUserId(
+            self.namespace_name,
+            experience_name,
+            property_id,
             user_id,
         )
 
