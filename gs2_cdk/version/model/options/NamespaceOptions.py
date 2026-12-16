@@ -27,6 +27,8 @@ class NamespaceOptions:
     # @deprecated
     transaction_setting: Optional[TransactionSetting]
     transaction_setting_v2: Optional[TransactionSettingV2]
+    enforce_on_all_requests: Optional[bool]
+    enforcement_exempt_security_policy_id: Optional[str]
     accept_version_script: Optional[ScriptSetting]
     check_version_trigger_script_id: Optional[str]
     log_setting: Optional[LogSetting]
@@ -36,6 +38,8 @@ class NamespaceOptions:
         description: Optional[str] = None,
         transaction_setting: Optional[TransactionSetting] = None,
         transaction_setting_v2: Optional[TransactionSettingV2] = None,
+        enforce_on_all_requests: Optional[bool] = None,
+        enforcement_exempt_security_policy_id: Optional[str] = None,
         accept_version_script: Optional[ScriptSetting] = None,
         check_version_trigger_script_id: Optional[str] = None,
         log_setting: Optional[LogSetting] = None,
@@ -43,6 +47,8 @@ class NamespaceOptions:
         self.description = description
         self.transaction_setting = transaction_setting
         self.transaction_setting_v2 = transaction_setting_v2
+        self.enforce_on_all_requests = enforce_on_all_requests
+        self.enforcement_exempt_security_policy_id = enforcement_exempt_security_policy_id
         self.accept_version_script = accept_version_script
         self.check_version_trigger_script_id = check_version_trigger_script_id
         self.log_setting = log_setting

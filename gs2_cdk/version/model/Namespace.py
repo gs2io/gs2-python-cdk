@@ -36,6 +36,8 @@ class Namespace(CdkResource):
     # @deprecated
     transaction_setting: Optional[TransactionSetting] = None
     transaction_setting_v2: Optional[TransactionSettingV2] = None
+    enforce_on_all_requests: Optional[bool] = None
+    enforcement_exempt_security_policy_id: Optional[str] = None
     accept_version_script: Optional[ScriptSetting] = None
     check_version_trigger_script_id: Optional[str] = None
     log_setting: Optional[LogSetting] = None
@@ -57,6 +59,8 @@ class Namespace(CdkResource):
         self.description = options.description if options.description else None
         self.transaction_setting = options.transaction_setting if options.transaction_setting else None
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
+        self.enforce_on_all_requests = options.enforce_on_all_requests if options.enforce_on_all_requests else None
+        self.enforcement_exempt_security_policy_id = options.enforcement_exempt_security_policy_id if options.enforcement_exempt_security_policy_id else None
         self.accept_version_script = options.accept_version_script if options.accept_version_script else None
         self.check_version_trigger_script_id = options.check_version_trigger_script_id if options.check_version_trigger_script_id else None
         self.log_setting = options.log_setting if options.log_setting else None
@@ -92,6 +96,10 @@ class Namespace(CdkResource):
             )
         if self.assume_user_id is not None:
             properties["AssumeUserId"] = self.assume_user_id
+        if self.enforce_on_all_requests is not None:
+            properties["EnforceOnAllRequests"] = self.enforce_on_all_requests
+        if self.enforcement_exempt_security_policy_id is not None:
+            properties["EnforcementExemptSecurityPolicyId"] = self.enforcement_exempt_security_policy_id
         if self.accept_version_script is not None:
             properties["AcceptVersionScript"] = self.accept_version_script.properties(
             )
