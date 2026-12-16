@@ -105,6 +105,8 @@ src/gs2_cdk/distributor/model/ConsumeActionResult.py
 src/gs2_cdk/distributor/model/CurrentMasterData.py
 src/gs2_cdk/distributor/model/DistributeResource.py
 src/gs2_cdk/distributor/model/DistributorModel.py
+src/gs2_cdk/distributor/model/MasterDataEntry.py
+src/gs2_cdk/distributor/model/MasterDataTarget.py
 src/gs2_cdk/distributor/model/MobileNotificationMessage.py
 src/gs2_cdk/distributor/model/Namespace.py
 src/gs2_cdk/distributor/model/StampSheetResult.py

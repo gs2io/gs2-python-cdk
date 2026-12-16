@@ -20,6 +20,10 @@ from .options.BatchRequestPayloadOptions import BatchRequestPayloadOptions
 from .enums.BatchRequestPayloadService import BatchRequestPayloadService
 from .BatchResultPayload import BatchResultPayload
 from .options.BatchResultPayloadOptions import BatchResultPayloadOptions
+from .MasterDataEntry import MasterDataEntry
+from .options.MasterDataEntryOptions import MasterDataEntryOptions
+from .MasterDataTarget import MasterDataTarget
+from .options.MasterDataTargetOptions import MasterDataTargetOptions
 from .AcquireActionResult import AcquireActionResult
 from .options.AcquireActionResultOptions import AcquireActionResultOptions
 from .ConsumeActionResult import ConsumeActionResult
