@@ -24,6 +24,7 @@ from ...core.model import LogSetting
 from ..ref.NamespaceRef import NamespaceRef
 from .CurrentMasterData import CurrentMasterData
 from .VersionModel import VersionModel
+from .MaintenanceModel import MaintenanceModel
 
 from .options.NamespaceOptions import NamespaceOptions
 
@@ -130,11 +131,13 @@ class Namespace(CdkResource):
     def master_data(
         self,
         version_models: List[VersionModel],
+        maintenance_models: List[MaintenanceModel],
     ) -> Namespace:
         CurrentMasterData(
             self.stack,
             self.name,
             version_models,
+            maintenance_models,
         ).add_depends_on(
             self,
         )

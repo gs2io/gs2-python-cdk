@@ -994,6 +994,8 @@ src/gs2_cdk/state_machine/stamp_sheet/StartStateMachineByUserId.py
 src/gs2_cdk/state_machine/stamp_sheet/__init__.py
 src/gs2_cdk/version/__init__.py
 src/gs2_cdk/version/model/CurrentMasterData.py
+src/gs2_cdk/version/model/Maintenance.py
+src/gs2_cdk/version/model/MaintenanceModel.py
 src/gs2_cdk/version/model/Namespace.py
 src/gs2_cdk/version/model/ScheduleVersion.py
 src/gs2_cdk/version/model/SignTargetVersion.py
@@ -1003,6 +1005,7 @@ src/gs2_cdk/version/model/TransactionSettingV2.py
 src/gs2_cdk/version/model/Version.py
 src/gs2_cdk/version/model/VersionModel.py
 src/gs2_cdk/version/model/__init__.py
+src/gs2_cdk/version/ref/MaintenanceModelRef.py
 src/gs2_cdk/version/ref/MasterDataVersionRef.py
 src/gs2_cdk/version/ref/NamespaceRef.py
 src/gs2_cdk/version/ref/VersionModelRef.py

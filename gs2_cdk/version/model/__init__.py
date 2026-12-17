@@ -22,8 +22,12 @@ from .options.VersionModelTypeIsSimpleOptions import VersionModelTypeIsSimpleOpt
 from .options.VersionModelTypeIsScheduleOptions import VersionModelTypeIsScheduleOptions
 from .options.VersionModelScopeIsPassiveOptions import VersionModelScopeIsPassiveOptions
 from .options.VersionModelScopeIsActiveOptions import VersionModelScopeIsActiveOptions
+from .MaintenanceModel import MaintenanceModel
+from .options.MaintenanceModelOptions import MaintenanceModelOptions
 from .Status import Status
 from .options.StatusOptions import StatusOptions
+from .Maintenance import Maintenance
+from .options.MaintenanceOptions import MaintenanceOptions
 from .TargetVersion import TargetVersion
 from .options.TargetVersionOptions import TargetVersionOptions
 from .SignTargetVersion import SignTargetVersion

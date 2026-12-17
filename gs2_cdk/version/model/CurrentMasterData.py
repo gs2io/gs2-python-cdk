@@ -16,18 +16,21 @@ from typing import *
 
 from ...core.model import CdkResource, Stack
 from .VersionModel import VersionModel
+from .MaintenanceModel import MaintenanceModel
 
 
 class CurrentMasterData(CdkResource):
     version: str= "2019-10-09"
     namespace_name: str
     version_models: List[VersionModel]
+    maintenance_models: List[MaintenanceModel]
 
     def __init__(
         self,
         stack: Stack,
         namespace_name: str,
         version_models: List[VersionModel],
+        maintenance_models: List[MaintenanceModel],
     ):
         super().__init__(
             "Version_CurrentVersionMaster_" + namespace_name
@@ -35,6 +38,7 @@ class CurrentMasterData(CdkResource):
 
         self.namespace_name = namespace_name
         self.version_models = version_models
+        self.maintenance_models = maintenance_models
         stack.add_resource(
             self,
         )
@@ -61,6 +65,12 @@ class CurrentMasterData(CdkResource):
                 v.properties(
                 )
                 for v in self.version_models
+            ]
+        if self.maintenance_models is not None:
+            settings["maintenanceModels"] = [
+                v.properties(
+                )
+                for v in self.maintenance_models
             ]
 
         if self.namespace_name is not None:

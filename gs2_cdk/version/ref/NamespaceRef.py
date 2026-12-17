@@ -16,6 +16,7 @@ from typing import *
 
 from ...core.func import GetAttr, Join
 from .VersionModelRef import VersionModelRef
+from .MaintenanceModelRef import MaintenanceModelRef
 
 
 class NamespaceRef:
@@ -34,6 +35,15 @@ class NamespaceRef:
         return VersionModelRef(
             self.namespace_name,
             version_name,
+        )
+
+    def maintenance_model(
+        self,
+        maintenance_name: str,
+    ) -> MaintenanceModelRef:
+        return MaintenanceModelRef(
+            self.namespace_name,
+            maintenance_name,
         )
 
     def grn(
