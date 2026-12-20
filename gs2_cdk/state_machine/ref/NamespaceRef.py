@@ -16,6 +16,7 @@ from typing import *
 
 from ...core.func import GetAttr, Join
 from ..stamp_sheet.StartStateMachineByUserId import StartStateMachineByUserId
+from ..stamp_sheet.DeleteStatusByUserId import DeleteStatusByUserId
 
 
 class NamespaceRef:
@@ -37,6 +38,17 @@ class NamespaceRef:
             self.namespace_name,
             args,
             ttl,
+            user_id,
+        )
+
+    def delete_status(
+        self,
+        status_name: str,
+        user_id: Optional[str] = "#{userId}",
+    ) -> DeleteStatusByUserId:
+        return DeleteStatusByUserId(
+            self.namespace_name,
+            status_name,
             user_id,
         )
 

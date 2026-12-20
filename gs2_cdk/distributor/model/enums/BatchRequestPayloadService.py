@@ -33,6 +33,7 @@ class BatchRequestPayloadService:
     FORMATION: 'BatchRequestPayloadService'
     FRIEND: 'BatchRequestPayloadService'
     GATEWAY: 'BatchRequestPayloadService'
+    GLOBAL_COUNTER: 'BatchRequestPayloadService'
     GRADE: 'BatchRequestPayloadService'
     GUARD: 'BatchRequestPayloadService'
     GUILD: 'BatchRequestPayloadService'
@@ -90,6 +91,7 @@ BatchRequestPayloadService.EXPERIENCE = BatchRequestPayloadService("experience")
 BatchRequestPayloadService.FORMATION = BatchRequestPayloadService("formation")
 BatchRequestPayloadService.FRIEND = BatchRequestPayloadService("friend")
 BatchRequestPayloadService.GATEWAY = BatchRequestPayloadService("gateway")
+BatchRequestPayloadService.GLOBAL_COUNTER = BatchRequestPayloadService("globalCounter")
 BatchRequestPayloadService.GRADE = BatchRequestPayloadService("grade")
 BatchRequestPayloadService.GUARD = BatchRequestPayloadService("guard")
 BatchRequestPayloadService.GUILD = BatchRequestPayloadService("guild")
