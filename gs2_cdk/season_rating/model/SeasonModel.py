@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 from __future__ import annotations
 from typing import *
+from ...core.model import AcquireAction
 from .TierModel import TierModel
 from .options.SeasonModelOptions import SeasonModelOptions
 

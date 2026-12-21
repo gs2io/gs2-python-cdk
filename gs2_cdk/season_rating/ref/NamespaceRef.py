@@ -18,6 +18,7 @@ from ...core.func import GetAttr, Join
 from .SeasonModelRef import SeasonModelRef
 from .MatchSessionRef import MatchSessionRef
 from .VoteRef import VoteRef
+from ..stamp_sheet.MarkSeasonRewardReceivedByUserId import MarkSeasonRewardReceivedByUserId
 
 
 class NamespaceRef:
@@ -36,6 +37,17 @@ class NamespaceRef:
         return SeasonModelRef(
             self.namespace_name,
             season_name,
+        )
+
+    def mark_season_reward_received(
+        self,
+        season_name: str,
+        user_id: Optional[str] = "#{userId}",
+    ) -> MarkSeasonRewardReceivedByUserId:
+        return MarkSeasonRewardReceivedByUserId(
+            self.namespace_name,
+            season_name,
+            user_id,
         )
 
     def grn(

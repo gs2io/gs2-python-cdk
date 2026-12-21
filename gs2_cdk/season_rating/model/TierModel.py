@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 from __future__ import annotations
 from typing import *
+from ...core.model import AcquireAction
 from .options.TierModelOptions import TierModelOptions
 
 
@@ -22,6 +23,7 @@ class TierModel:
     minimum_change_point: int
     maximum_change_point: int
     metadata: Optional[str] = None
+    reward_acquire_actions: Optional[List[AcquireAction]] = None
 
     def __init__(
         self,
@@ -36,6 +38,7 @@ class TierModel:
         self.minimum_change_point = minimum_change_point
         self.maximum_change_point = maximum_change_point
         self.metadata = options.metadata if options.metadata else None
+        self.reward_acquire_actions = options.reward_acquire_actions if options.reward_acquire_actions else None
 
     def properties(
         self,
@@ -52,5 +55,11 @@ class TierModel:
             properties["minimumChangePoint"] = self.minimum_change_point
         if self.maximum_change_point is not None:
             properties["maximumChangePoint"] = self.maximum_change_point
+        if self.reward_acquire_actions is not None:
+            properties["rewardAcquireActions"] = [
+                v.properties(
+                )
+                for v in self.reward_acquire_actions
+            ]
 
         return properties

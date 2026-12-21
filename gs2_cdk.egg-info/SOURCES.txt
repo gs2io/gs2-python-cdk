@@ -299,12 +299,16 @@ src/gs2_cdk/gateway/ref/NamespaceRef.py
 src/gs2_cdk/gateway/ref/__init__.py
 src/gs2_cdk/gateway/stamp_sheet/__init__.py
 src/gs2_cdk/global_counter/__init__.py
+src/gs2_cdk/global_counter/model/AcquireActionResult.py
+src/gs2_cdk/global_counter/model/ConsumeActionResult.py
 src/gs2_cdk/global_counter/model/Counter.py
 src/gs2_cdk/global_counter/model/CounterModel.py
 src/gs2_cdk/global_counter/model/CounterReward.py
 src/gs2_cdk/global_counter/model/CurrentMasterData.py
 src/gs2_cdk/global_counter/model/Namespace.py
+src/gs2_cdk/global_counter/model/TransactionResult.py
 src/gs2_cdk/global_counter/model/TransactionSettingV2.py
+src/gs2_cdk/global_counter/model/VerifyActionResult.py
 src/gs2_cdk/global_counter/model/__init__.py
 src/gs2_cdk/global_counter/ref/CounterModelRef.py
 src/gs2_cdk/global_counter/ref/CounterRef.py
@@ -892,6 +896,7 @@ src/gs2_cdk/season_rating/ref/NamespaceRef.py
 src/gs2_cdk/season_rating/ref/SeasonModelRef.py
 src/gs2_cdk/season_rating/ref/VoteRef.py
 src/gs2_cdk/season_rating/ref/__init__.py
+src/gs2_cdk/season_rating/stamp_sheet/MarkSeasonRewardReceivedByUserId.py
 src/gs2_cdk/season_rating/stamp_sheet/__init__.py
 src/gs2_cdk/serial_key/__init__.py
 src/gs2_cdk/serial_key/model/CampaignModel.py
