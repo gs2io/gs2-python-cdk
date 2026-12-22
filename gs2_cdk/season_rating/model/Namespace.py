@@ -18,6 +18,7 @@ from ...core.model import CdkResource, Stack
 from ...core.func import GetAttr
 from ...core.model import TransactionSetting
 from .TransactionSettingV2 import TransactionSettingV2
+from ...core.model import NotificationSetting
 from ...core.model import LogSetting
 
 from ..ref.NamespaceRef import NamespaceRef
@@ -34,6 +35,7 @@ class Namespace(CdkResource):
     # @deprecated
     transaction_setting: Optional[TransactionSetting] = None
     transaction_setting_v2: Optional[TransactionSettingV2] = None
+    change_rating_notification: Optional[NotificationSetting] = None
     log_setting: Optional[LogSetting] = None
 
     def __init__(
@@ -51,6 +53,7 @@ class Namespace(CdkResource):
         self.description = options.description if options.description else None
         self.transaction_setting = options.transaction_setting if options.transaction_setting else None
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
+        self.change_rating_notification = options.change_rating_notification if options.change_rating_notification else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
             self,
@@ -81,6 +84,9 @@ class Namespace(CdkResource):
             )
         if self.transaction_setting_v2 is not None:
             properties["TransactionSettingV2"] = self.transaction_setting_v2.properties(
+            )
+        if self.change_rating_notification is not None:
+            properties["ChangeRatingNotification"] = self.change_rating_notification.properties(
             )
         if self.log_setting is not None:
             properties["LogSetting"] = self.log_setting.properties(

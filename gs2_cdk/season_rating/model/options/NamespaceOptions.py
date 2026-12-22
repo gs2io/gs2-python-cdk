@@ -18,6 +18,7 @@ from ....core.model import CdkResource, Stack
 from ....core.func import GetAttr
 from ....core.model import TransactionSetting
 from ..TransactionSettingV2 import TransactionSettingV2
+from ....core.model import NotificationSetting
 from ....core.model import LogSetting
 
 
@@ -26,6 +27,7 @@ class NamespaceOptions:
     # @deprecated
     transaction_setting: Optional[TransactionSetting]
     transaction_setting_v2: Optional[TransactionSettingV2]
+    change_rating_notification: Optional[NotificationSetting]
     log_setting: Optional[LogSetting]
     
     def __init__(
@@ -33,10 +35,12 @@ class NamespaceOptions:
         description: Optional[str] = None,
         transaction_setting: Optional[TransactionSetting] = None,
         transaction_setting_v2: Optional[TransactionSettingV2] = None,
+        change_rating_notification: Optional[NotificationSetting] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
         self.transaction_setting = transaction_setting
         self.transaction_setting_v2 = transaction_setting_v2
+        self.change_rating_notification = change_rating_notification
         self.log_setting = log_setting
 

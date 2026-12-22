@@ -881,6 +881,7 @@ src/gs2_cdk/season_rating/model/ConsumeActionResult.py
 src/gs2_cdk/season_rating/model/CurrentMasterData.py
 src/gs2_cdk/season_rating/model/GameResult.py
 src/gs2_cdk/season_rating/model/MatchSession.py
+src/gs2_cdk/season_rating/model/MobileNotificationMessage.py
 src/gs2_cdk/season_rating/model/Namespace.py
 src/gs2_cdk/season_rating/model/SeasonModel.py
 src/gs2_cdk/season_rating/model/SignedBallot.py
