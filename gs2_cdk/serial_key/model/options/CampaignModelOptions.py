@@ -13,14 +13,18 @@
 # permissions and limitations under the License.
 from __future__ import annotations
 from typing import *
+from ....core.model import AcquireAction
 
 
 class CampaignModelOptions:
     metadata: Optional[str]
+    acquire_actions: Optional[List[AcquireAction]]
     
     def __init__(
         self,
         metadata: Optional[str] = None,
+        acquire_actions: Optional[List[AcquireAction]] = None,
     ):
         self.metadata = metadata
+        self.acquire_actions = acquire_actions
 

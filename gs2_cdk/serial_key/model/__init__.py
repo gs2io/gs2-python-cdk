@@ -16,6 +16,14 @@ from .options.NamespaceOptions import NamespaceOptions
 from .IssueJob import IssueJob
 from .options.IssueJobOptions import IssueJobOptions
 from .enums.IssueJobStatus import IssueJobStatus
+from .VerifyActionResult import VerifyActionResult
+from .options.VerifyActionResultOptions import VerifyActionResultOptions
+from .ConsumeActionResult import ConsumeActionResult
+from .options.ConsumeActionResultOptions import ConsumeActionResultOptions
+from .AcquireActionResult import AcquireActionResult
+from .options.AcquireActionResultOptions import AcquireActionResultOptions
+from .TransactionResult import TransactionResult
+from .options.TransactionResultOptions import TransactionResultOptions
 from .CampaignModel import CampaignModel
 from .options.CampaignModelOptions import CampaignModelOptions
 from .LockoutSetting import LockoutSetting

@@ -13,5 +13,6 @@
 # permissions and limitations under the License.
 from .RevertUseByUserId import RevertUseByUserId
 from .IssueOnce import IssueOnce
+from .AcquireCampaignRewardByUserId import AcquireCampaignRewardByUserId
 from .UseByUserId import UseByUserId
 from .VerifyCodeByUserId import VerifyCodeByUserId

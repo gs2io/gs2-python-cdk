@@ -697,6 +697,7 @@ src/gs2_cdk/money/model/TransactionSettingV2.py
 src/gs2_cdk/money/model/WalletDetail.py
 src/gs2_cdk/money/model/__init__.py
 src/gs2_cdk/money/ref/NamespaceRef.py
+src/gs2_cdk/money/ref/RecordedTransactionRef.py
 src/gs2_cdk/money/ref/__init__.py
 src/gs2_cdk/money/stamp_sheet/DepositByUserId.py
 src/gs2_cdk/money/stamp_sheet/RecordReceipt.py
@@ -899,13 +900,17 @@ src/gs2_cdk/season_rating/ref/__init__.py
 src/gs2_cdk/season_rating/stamp_sheet/MarkSeasonRewardReceivedByUserId.py
 src/gs2_cdk/season_rating/stamp_sheet/__init__.py
 src/gs2_cdk/serial_key/__init__.py
+src/gs2_cdk/serial_key/model/AcquireActionResult.py
 src/gs2_cdk/serial_key/model/CampaignModel.py
+src/gs2_cdk/serial_key/model/ConsumeActionResult.py
 src/gs2_cdk/serial_key/model/CurrentMasterData.py
 src/gs2_cdk/serial_key/model/IssueJob.py
 src/gs2_cdk/serial_key/model/LockoutSetting.py
 src/gs2_cdk/serial_key/model/Namespace.py
 src/gs2_cdk/serial_key/model/SerialKey.py
+src/gs2_cdk/serial_key/model/TransactionResult.py
 src/gs2_cdk/serial_key/model/TransactionSettingV2.py
+src/gs2_cdk/serial_key/model/VerifyActionResult.py
 src/gs2_cdk/serial_key/model/__init__.py
 src/gs2_cdk/serial_key/ref/CampaignModelRef.py
 src/gs2_cdk/serial_key/ref/IssueJobRef.py
@@ -913,6 +918,7 @@ src/gs2_cdk/serial_key/ref/MasterDataVersionRef.py
 src/gs2_cdk/serial_key/ref/NamespaceRef.py
 src/gs2_cdk/serial_key/ref/SerialKeyRef.py
 src/gs2_cdk/serial_key/ref/__init__.py
+src/gs2_cdk/serial_key/stamp_sheet/AcquireCampaignRewardByUserId.py
 src/gs2_cdk/serial_key/stamp_sheet/IssueOnce.py
 src/gs2_cdk/serial_key/stamp_sheet/RevertUseByUserId.py
 src/gs2_cdk/serial_key/stamp_sheet/UseByUserId.py

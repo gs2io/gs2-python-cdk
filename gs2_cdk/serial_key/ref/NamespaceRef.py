@@ -18,6 +18,7 @@ from ...core.func import GetAttr, Join
 from .CampaignModelRef import CampaignModelRef
 from ..stamp_sheet.RevertUseByUserId import RevertUseByUserId
 from ..stamp_sheet.IssueOnce import IssueOnce
+from ..stamp_sheet.AcquireCampaignRewardByUserId import AcquireCampaignRewardByUserId
 from ..stamp_sheet.UseByUserId import UseByUserId
 from ..stamp_sheet.VerifyCodeByUserId import VerifyCodeByUserId
 
@@ -60,6 +61,17 @@ class NamespaceRef:
             self.namespace_name,
             campaign_model_name,
             metadata,
+        )
+
+    def acquire_campaign_reward(
+        self,
+        code: str,
+        user_id: Optional[str] = "#{userId}",
+    ) -> AcquireCampaignRewardByUserId:
+        return AcquireCampaignRewardByUserId(
+            self.namespace_name,
+            code,
+            user_id,
         )
 
     def use(

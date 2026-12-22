@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 from __future__ import annotations
 from typing import *
+from ...core.model import AcquireAction
 from .options.CampaignModelOptions import CampaignModelOptions
 
 
@@ -20,6 +21,7 @@ class CampaignModel:
     name: str
     enable_campaign_code: bool
     metadata: Optional[str] = None
+    acquire_actions: Optional[List[AcquireAction]] = None
 
     def __init__(
         self,
@@ -30,6 +32,7 @@ class CampaignModel:
         self.name = name
         self.enable_campaign_code = enable_campaign_code
         self.metadata = options.metadata if options.metadata else None
+        self.acquire_actions = options.acquire_actions if options.acquire_actions else None
 
     def properties(
         self,
@@ -42,5 +45,11 @@ class CampaignModel:
             properties["metadata"] = self.metadata
         if self.enable_campaign_code is not None:
             properties["enableCampaignCode"] = self.enable_campaign_code
+        if self.acquire_actions is not None:
+            properties["acquireActions"] = [
+                v.properties(
+                )
+                for v in self.acquire_actions
+            ]
 
         return properties
