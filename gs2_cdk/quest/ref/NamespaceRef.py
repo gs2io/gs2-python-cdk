@@ -59,10 +59,12 @@ class NamespaceRef:
 
     def delete_progress(
         self,
+        transaction_id: Optional[str] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> DeleteProgressByUserId:
         return DeleteProgressByUserId(
             self.namespace_name,
+            transaction_id,
             user_id,
         )
 

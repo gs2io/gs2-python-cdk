@@ -22,11 +22,13 @@ class DeleteProgressByUserId(ConsumeAction):
     def __init__(
         self,
         namespace_name: str,
+        transaction_id: Optional[str] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
 
         properties["namespaceName"] = namespace_name
+        properties["transactionId"] = transaction_id
         properties["userId"] = user_id
 
         super().__init__(
