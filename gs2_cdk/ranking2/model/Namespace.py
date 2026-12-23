@@ -18,6 +18,7 @@ from ...core.model import CdkResource, Stack
 from ...core.func import GetAttr
 from ...core.model import TransactionSetting
 from .TransactionSettingV2 import TransactionSettingV2
+from ...core.model import ScriptSetting
 from ...core.model import LogSetting
 
 from ..ref.NamespaceRef import NamespaceRef
@@ -36,6 +37,9 @@ class Namespace(CdkResource):
     # @deprecated
     transaction_setting: Optional[TransactionSetting] = None
     transaction_setting_v2: Optional[TransactionSettingV2] = None
+    put_global_ranking_score_script: Optional[ScriptSetting] = None
+    put_cluster_ranking_score_script: Optional[ScriptSetting] = None
+    put_subscribe_ranking_score_script: Optional[ScriptSetting] = None
     log_setting: Optional[LogSetting] = None
 
     def __init__(
@@ -53,6 +57,9 @@ class Namespace(CdkResource):
         self.description = options.description if options.description else None
         self.transaction_setting = options.transaction_setting if options.transaction_setting else None
         self.transaction_setting_v2 = options.transaction_setting_v2 if options.transaction_setting_v2 else None
+        self.put_global_ranking_score_script = options.put_global_ranking_score_script if options.put_global_ranking_score_script else None
+        self.put_cluster_ranking_score_script = options.put_cluster_ranking_score_script if options.put_cluster_ranking_score_script else None
+        self.put_subscribe_ranking_score_script = options.put_subscribe_ranking_score_script if options.put_subscribe_ranking_score_script else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
             self,
@@ -83,6 +90,15 @@ class Namespace(CdkResource):
             )
         if self.transaction_setting_v2 is not None:
             properties["TransactionSettingV2"] = self.transaction_setting_v2.properties(
+            )
+        if self.put_global_ranking_score_script is not None:
+            properties["PutGlobalRankingScoreScript"] = self.put_global_ranking_score_script.properties(
+            )
+        if self.put_cluster_ranking_score_script is not None:
+            properties["PutClusterRankingScoreScript"] = self.put_cluster_ranking_score_script.properties(
+            )
+        if self.put_subscribe_ranking_score_script is not None:
+            properties["PutSubscribeRankingScoreScript"] = self.put_subscribe_ranking_score_script.properties(
             )
         if self.log_setting is not None:
             properties["LogSetting"] = self.log_setting.properties(

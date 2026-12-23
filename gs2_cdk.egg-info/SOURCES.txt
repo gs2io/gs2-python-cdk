@@ -815,6 +815,7 @@ src/gs2_cdk/ranking2/ref/ClusterRankingSeasonRef.py
 src/gs2_cdk/ranking2/ref/GlobalRankingBorderRef.py
 src/gs2_cdk/ranking2/ref/GlobalRankingModelRef.py
 src/gs2_cdk/ranking2/ref/GlobalRankingSeasonRef.py
+src/gs2_cdk/ranking2/ref/IgnoreUsersRef.py
 src/gs2_cdk/ranking2/ref/MasterDataVersionRef.py
 src/gs2_cdk/ranking2/ref/NamespaceRef.py
 src/gs2_cdk/ranking2/ref/SubscribeRankingModelRef.py
