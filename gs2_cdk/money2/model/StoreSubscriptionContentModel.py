@@ -19,6 +19,7 @@ from .options.StoreSubscriptionContentModelOptions import StoreSubscriptionConte
 from .options.StoreSubscriptionContentModelTriggerExtendModeIsJustOptions import StoreSubscriptionContentModelTriggerExtendModeIsJustOptions
 from .options.StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions import StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions
 from .enums.StoreSubscriptionContentModelTriggerExtendMode import StoreSubscriptionContentModelTriggerExtendMode
+from .enums.StoreSubscriptionContentModelTriggerStartMode import StoreSubscriptionContentModelTriggerStartMode
 
 
 class StoreSubscriptionContentModel:
@@ -26,6 +27,7 @@ class StoreSubscriptionContentModel:
     schedule_namespace_id: str
     trigger_name: str
     trigger_extend_mode: StoreSubscriptionContentModelTriggerExtendMode
+    trigger_start_mode: StoreSubscriptionContentModelTriggerStartMode
     reallocate_span_days: int
     metadata: Optional[str] = None
     rollup_hour: Optional[int] = None
@@ -38,6 +40,7 @@ class StoreSubscriptionContentModel:
         schedule_namespace_id: str,
         trigger_name: str,
         trigger_extend_mode: StoreSubscriptionContentModelTriggerExtendMode,
+        trigger_start_mode: StoreSubscriptionContentModelTriggerStartMode,
         reallocate_span_days: int,
         options: Optional[StoreSubscriptionContentModelOptions] = StoreSubscriptionContentModelOptions(),
     ):
@@ -45,6 +48,7 @@ class StoreSubscriptionContentModel:
         self.schedule_namespace_id = schedule_namespace_id
         self.trigger_name = trigger_name
         self.trigger_extend_mode = trigger_extend_mode
+        self.trigger_start_mode = trigger_start_mode
         self.reallocate_span_days = reallocate_span_days
         self.metadata = options.metadata if options.metadata else None
         self.rollup_hour = options.rollup_hour if options.rollup_hour else None
@@ -56,6 +60,7 @@ class StoreSubscriptionContentModel:
         name: str,
         schedule_namespace_id: str,
         trigger_name: str,
+        trigger_start_mode: StoreSubscriptionContentModelTriggerStartMode,
         reallocate_span_days: int,
         options: Optional[StoreSubscriptionContentModelTriggerExtendModeIsJustOptions] = StoreSubscriptionContentModelTriggerExtendModeIsJustOptions(),
     ) -> StoreSubscriptionContentModel:
@@ -64,6 +69,7 @@ class StoreSubscriptionContentModel:
             schedule_namespace_id,
             trigger_name,
             StoreSubscriptionContentModelTriggerExtendMode.JUST,
+            trigger_start_mode,
             reallocate_span_days,
             StoreSubscriptionContentModelOptions(
                 options.metadata,
@@ -77,6 +83,7 @@ class StoreSubscriptionContentModel:
         name: str,
         schedule_namespace_id: str,
         trigger_name: str,
+        trigger_start_mode: StoreSubscriptionContentModelTriggerStartMode,
         reallocate_span_days: int,
         rollup_hour: int,
         options: Optional[StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions] = StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions(),
@@ -86,6 +93,7 @@ class StoreSubscriptionContentModel:
             schedule_namespace_id,
             trigger_name,
             StoreSubscriptionContentModelTriggerExtendMode.ROLLUP_HOUR,
+            trigger_start_mode,
             reallocate_span_days,
             StoreSubscriptionContentModelOptions(
                 rollup_hour,
@@ -112,6 +120,8 @@ class StoreSubscriptionContentModel:
             properties["triggerExtendMode"] = self.trigger_extend_mode.value
         if self.rollup_hour is not None:
             properties["rollupHour"] = self.rollup_hour
+        if self.trigger_start_mode is not None:
+            properties["triggerStartMode"] = self.trigger_start_mode.value
         if self.reallocate_span_days is not None:
             properties["reallocateSpanDays"] = self.reallocate_span_days
         if self.apple_app_store is not None:

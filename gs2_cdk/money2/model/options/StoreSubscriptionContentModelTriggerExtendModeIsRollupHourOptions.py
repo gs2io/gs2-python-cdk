@@ -16,6 +16,7 @@ from typing import *
 from ..AppleAppStoreSubscriptionContent import AppleAppStoreSubscriptionContent
 from ..GooglePlaySubscriptionContent import GooglePlaySubscriptionContent
 from ..enums.StoreSubscriptionContentModelTriggerExtendMode import StoreSubscriptionContentModelTriggerExtendMode
+from ..enums.StoreSubscriptionContentModelTriggerStartMode import StoreSubscriptionContentModelTriggerStartMode
 
 
 class StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions:

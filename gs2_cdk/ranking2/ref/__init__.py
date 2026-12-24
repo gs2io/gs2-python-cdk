@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 from .NamespaceRef import NamespaceRef
 from .IgnoreUsersRef import IgnoreUsersRef
+from .RankingResetsRef import RankingResetsRef
 from .GlobalRankingModelRef import GlobalRankingModelRef
 from .ClusterRankingModelRef import ClusterRankingModelRef
 from .SubscribeRankingModelRef import SubscribeRankingModelRef

@@ -806,6 +806,7 @@ src/gs2_cdk/ranking2/model/ConsumeActionResult.py
 src/gs2_cdk/ranking2/model/CurrentMasterData.py
 src/gs2_cdk/ranking2/model/GlobalRankingModel.py
 src/gs2_cdk/ranking2/model/Namespace.py
+src/gs2_cdk/ranking2/model/RankingReset.py
 src/gs2_cdk/ranking2/model/RankingReward.py
 src/gs2_cdk/ranking2/model/SubscribeRankingModel.py
 src/gs2_cdk/ranking2/model/TransactionResult.py
@@ -821,6 +822,7 @@ src/gs2_cdk/ranking2/ref/GlobalRankingSeasonRef.py
 src/gs2_cdk/ranking2/ref/IgnoreUsersRef.py
 src/gs2_cdk/ranking2/ref/MasterDataVersionRef.py
 src/gs2_cdk/ranking2/ref/NamespaceRef.py
+src/gs2_cdk/ranking2/ref/RankingResetsRef.py
 src/gs2_cdk/ranking2/ref/SubscribeRankingModelRef.py
 src/gs2_cdk/ranking2/ref/__init__.py
 src/gs2_cdk/ranking2/stamp_sheet/CreateClusterRankingReceivedRewardByUserId.py

@@ -13,6 +13,9 @@
 # permissions and limitations under the License.
 from .Namespace import Namespace
 from .options.NamespaceOptions import NamespaceOptions
+from .RankingReset import RankingReset
+from .options.RankingResetOptions import RankingResetOptions
+from .enums.RankingResetRankingType import RankingResetRankingType
 from .GlobalRankingModel import GlobalRankingModel
 from .options.GlobalRankingModelOptions import GlobalRankingModelOptions
 from .enums.GlobalRankingModelOrderDirection import GlobalRankingModelOrderDirection
