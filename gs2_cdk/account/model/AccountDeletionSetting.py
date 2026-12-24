@@ -22,6 +22,7 @@ class AccountDeletionSetting:
     grace_period_minutes: int
     login_during_grace_period: AccountDeletionSettingLoginDuringGracePeriod
     clean_user_data_scope: AccountDeletionSettingCleanUserDataScope
+    allow_immediate_deletion: Optional[bool] = None
 
     def __init__(
         self,
@@ -33,6 +34,7 @@ class AccountDeletionSetting:
         self.grace_period_minutes = grace_period_minutes
         self.login_during_grace_period = login_during_grace_period
         self.clean_user_data_scope = clean_user_data_scope
+        self.allow_immediate_deletion = options.allow_immediate_deletion if options.allow_immediate_deletion else None
 
     def properties(
         self,
@@ -45,5 +47,7 @@ class AccountDeletionSetting:
             properties["loginDuringGracePeriod"] = self.login_during_grace_period.value
         if self.clean_user_data_scope is not None:
             properties["cleanUserDataScope"] = self.clean_user_data_scope.value
+        if self.allow_immediate_deletion is not None:
+            properties["allowImmediateDeletion"] = self.allow_immediate_deletion
 
         return properties

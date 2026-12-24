@@ -12,6 +12,8 @@ src/gs2_cdk/account/model/IssuedCodeSetting.py
 src/gs2_cdk/account/model/Namespace.py
 src/gs2_cdk/account/model/OpenIdConnectSetting.py
 src/gs2_cdk/account/model/PlatformUser.py
+src/gs2_cdk/account/model/RevocationResult.py
+src/gs2_cdk/account/model/RevocationSetting.py
 src/gs2_cdk/account/model/ScopeValue.py
 src/gs2_cdk/account/model/TakeOverTypeModel.py
 src/gs2_cdk/account/model/TransactionSettingV2.py
@@ -20,6 +22,7 @@ src/gs2_cdk/account/ref/BanStatusRef.py
 src/gs2_cdk/account/ref/DeletionScheduleRef.py
 src/gs2_cdk/account/ref/MasterDataVersionRef.py
 src/gs2_cdk/account/ref/NamespaceRef.py
+src/gs2_cdk/account/ref/RevocationResultRef.py
 src/gs2_cdk/account/ref/TakeOverTypeModelRef.py
 src/gs2_cdk/account/ref/__init__.py
 src/gs2_cdk/account/stamp_sheet/__init__.py

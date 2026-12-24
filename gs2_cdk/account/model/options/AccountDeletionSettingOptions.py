@@ -18,9 +18,11 @@ from ..enums.AccountDeletionSettingCleanUserDataScope import AccountDeletionSett
 
 
 class AccountDeletionSettingOptions:
+    allow_immediate_deletion: Optional[bool]
     
     def __init__(
         self,
+        allow_immediate_deletion: Optional[bool] = None,
     ):
-        pass
+        self.allow_immediate_deletion = allow_immediate_deletion
 

@@ -57,11 +57,13 @@ class NamespaceRef:
     def mark_reset(
         self,
         property_id: str,
+        expected_revision: Optional[int] = None,
         user_id: Optional[str] = "#{userId}",
     ) -> MarkResetByUserId:
         return MarkResetByUserId(
             self.namespace_name,
             property_id,
+            expected_revision,
             user_id,
         )
 

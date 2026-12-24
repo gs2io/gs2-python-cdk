@@ -17,6 +17,7 @@ from ..ScopeValue import ScopeValue
 
 
 class OpenIdConnectSettingOptions:
+    allowed_client_ids: Optional[List[str]]
     client_secret: Optional[str]
     apple_team_id: Optional[str]
     apple_key_id: Optional[str]
@@ -27,6 +28,7 @@ class OpenIdConnectSettingOptions:
     
     def __init__(
         self,
+        allowed_client_ids: Optional[List[str]] = None,
         client_secret: Optional[str] = None,
         apple_team_id: Optional[str] = None,
         apple_key_id: Optional[str] = None,
@@ -35,6 +37,7 @@ class OpenIdConnectSettingOptions:
         additional_scope_values: Optional[List[ScopeValue]] = None,
         additional_return_values: Optional[List[str]] = None,
     ):
+        self.allowed_client_ids = allowed_client_ids
         self.client_secret = client_secret
         self.apple_team_id = apple_team_id
         self.apple_key_id = apple_key_id

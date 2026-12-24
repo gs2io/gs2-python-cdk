@@ -20,6 +20,7 @@ from ...core.model import TransactionSetting
 from .TransactionSettingV2 import TransactionSettingV2
 from ...core.model import ScriptSetting
 from .AccountDeletionSetting import AccountDeletionSetting
+from .RevocationSetting import RevocationSetting
 from ...core.model import LogSetting
 
 from ..ref.NamespaceRef import NamespaceRef
@@ -48,6 +49,7 @@ class Namespace(CdkResource):
     request_deletion_script: Optional[ScriptSetting] = None
     cancel_deletion_script: Optional[ScriptSetting] = None
     execute_deletion_script: Optional[ScriptSetting] = None
+    revocation_setting: Optional[RevocationSetting] = None
     log_setting: Optional[LogSetting] = None
 
     def __init__(
@@ -77,6 +79,7 @@ class Namespace(CdkResource):
         self.request_deletion_script = options.request_deletion_script if options.request_deletion_script else None
         self.cancel_deletion_script = options.cancel_deletion_script if options.cancel_deletion_script else None
         self.execute_deletion_script = options.execute_deletion_script if options.execute_deletion_script else None
+        self.revocation_setting = options.revocation_setting if options.revocation_setting else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
             self,
@@ -141,6 +144,9 @@ class Namespace(CdkResource):
             )
         if self.execute_deletion_script is not None:
             properties["ExecuteDeletionScript"] = self.execute_deletion_script.properties(
+            )
+        if self.revocation_setting is not None:
+            properties["RevocationSetting"] = self.revocation_setting.properties(
             )
         if self.log_setting is not None:
             properties["LogSetting"] = self.log_setting.properties(

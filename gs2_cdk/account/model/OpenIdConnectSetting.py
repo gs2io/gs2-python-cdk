@@ -20,6 +20,7 @@ from .options.OpenIdConnectSettingOptions import OpenIdConnectSettingOptions
 class OpenIdConnectSetting:
     configuration_path: str
     client_id: str
+    allowed_client_ids: Optional[List[str]] = None
     client_secret: Optional[str] = None
     apple_team_id: Optional[str] = None
     apple_key_id: Optional[str] = None
@@ -36,6 +37,7 @@ class OpenIdConnectSetting:
     ):
         self.configuration_path = configuration_path
         self.client_id = client_id
+        self.allowed_client_ids = options.allowed_client_ids if options.allowed_client_ids else None
         self.client_secret = options.client_secret if options.client_secret else None
         self.apple_team_id = options.apple_team_id if options.apple_team_id else None
         self.apple_key_id = options.apple_key_id if options.apple_key_id else None
@@ -53,6 +55,8 @@ class OpenIdConnectSetting:
             properties["configurationPath"] = self.configuration_path
         if self.client_id is not None:
             properties["clientId"] = self.client_id
+        if self.allowed_client_ids is not None:
+            properties["allowedClientIds"] = self.allowed_client_ids
         if self.client_secret is not None:
             properties["clientSecret"] = self.client_secret
         if self.apple_team_id is not None:

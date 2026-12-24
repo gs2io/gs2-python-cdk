@@ -13,6 +13,7 @@
 # permissions and limitations under the License.
 from .NamespaceRef import NamespaceRef
 from .DeletionScheduleRef import DeletionScheduleRef
+from .RevocationResultRef import RevocationResultRef
 from .TakeOverTypeModelRef import TakeOverTypeModelRef
 from .MasterDataVersionRef import MasterDataVersionRef
 from .BanStatusRef import BanStatusRef

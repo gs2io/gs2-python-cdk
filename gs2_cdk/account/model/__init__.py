@@ -13,6 +13,10 @@
 # permissions and limitations under the License.
 from .Namespace import Namespace
 from .options.NamespaceOptions import NamespaceOptions
+from .RevocationResult import RevocationResult
+from .options.RevocationResultOptions import RevocationResultOptions
+from .enums.RevocationResultTrigger import RevocationResultTrigger
+from .enums.RevocationResultStatus import RevocationResultStatus
 from .TakeOverTypeModel import TakeOverTypeModel
 from .options.TakeOverTypeModelOptions import TakeOverTypeModelOptions
 from .enums.TakeOverTypeModelTakeOverMethod import TakeOverTypeModelTakeOverMethod
@@ -32,6 +36,8 @@ from .AccountDeletionSetting import AccountDeletionSetting
 from .options.AccountDeletionSettingOptions import AccountDeletionSettingOptions
 from .enums.AccountDeletionSettingLoginDuringGracePeriod import AccountDeletionSettingLoginDuringGracePeriod
 from .enums.AccountDeletionSettingCleanUserDataScope import AccountDeletionSettingCleanUserDataScope
+from .RevocationSetting import RevocationSetting
+from .options.RevocationSettingOptions import RevocationSettingOptions
 from .TransactionSettingV2 import TransactionSettingV2
 from .options.TransactionSettingV2Options import TransactionSettingV2Options
 from .CurrentMasterData import CurrentMasterData

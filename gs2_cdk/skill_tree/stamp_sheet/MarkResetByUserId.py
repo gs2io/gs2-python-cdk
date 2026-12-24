@@ -23,12 +23,14 @@ class MarkResetByUserId(ConsumeAction):
         self,
         namespace_name: str,
         property_id: str,
+        expected_revision: Optional[int] = None,
         user_id: Optional[str] = "#{userId}",
     ):
         properties: Dict[str, Any] = {}
 
         properties["namespaceName"] = namespace_name
         properties["propertyId"] = property_id
+        properties["expectedRevision"] = expected_revision
         properties["userId"] = user_id
 
         super().__init__(

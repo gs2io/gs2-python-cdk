@@ -20,6 +20,7 @@ from ....core.model import TransactionSetting
 from ..TransactionSettingV2 import TransactionSettingV2
 from ....core.model import ScriptSetting
 from ..AccountDeletionSetting import AccountDeletionSetting
+from ..RevocationSetting import RevocationSetting
 from ....core.model import LogSetting
 
 
@@ -40,6 +41,7 @@ class NamespaceOptions:
     request_deletion_script: Optional[ScriptSetting]
     cancel_deletion_script: Optional[ScriptSetting]
     execute_deletion_script: Optional[ScriptSetting]
+    revocation_setting: Optional[RevocationSetting]
     log_setting: Optional[LogSetting]
     
     def __init__(
@@ -59,6 +61,7 @@ class NamespaceOptions:
         request_deletion_script: Optional[ScriptSetting] = None,
         cancel_deletion_script: Optional[ScriptSetting] = None,
         execute_deletion_script: Optional[ScriptSetting] = None,
+        revocation_setting: Optional[RevocationSetting] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
@@ -76,5 +79,6 @@ class NamespaceOptions:
         self.request_deletion_script = request_deletion_script
         self.cancel_deletion_script = cancel_deletion_script
         self.execute_deletion_script = execute_deletion_script
+        self.revocation_setting = revocation_setting
         self.log_setting = log_setting
 
