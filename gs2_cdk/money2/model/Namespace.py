@@ -49,6 +49,7 @@ class Namespace(CdkResource):
     renew_script: Optional[str] = None
     unsubscribe_script: Optional[str] = None
     take_over_script: Optional[ScriptSetting] = None
+    refund_script: Optional[str] = None
     change_subscription_status_notification: Optional[NotificationSetting] = None
     log_setting: Optional[LogSetting] = None
 
@@ -80,6 +81,7 @@ class Namespace(CdkResource):
         self.renew_script = options.renew_script if options.renew_script else None
         self.unsubscribe_script = options.unsubscribe_script if options.unsubscribe_script else None
         self.take_over_script = options.take_over_script if options.take_over_script else None
+        self.refund_script = options.refund_script if options.refund_script else None
         self.change_subscription_status_notification = options.change_subscription_status_notification if options.change_subscription_status_notification else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
@@ -137,6 +139,8 @@ class Namespace(CdkResource):
         if self.take_over_script is not None:
             properties["TakeOverScript"] = self.take_over_script.properties(
             )
+        if self.refund_script is not None:
+            properties["RefundScript"] = self.refund_script
         if self.change_subscription_status_notification is not None:
             properties["ChangeSubscriptionStatusNotification"] = self.change_subscription_status_notification.properties(
             )

@@ -37,6 +37,7 @@ class NamespaceOptions:
     renew_script: Optional[str]
     unsubscribe_script: Optional[str]
     take_over_script: Optional[ScriptSetting]
+    refund_script: Optional[str]
     change_subscription_status_notification: Optional[NotificationSetting]
     log_setting: Optional[LogSetting]
     
@@ -52,6 +53,7 @@ class NamespaceOptions:
         renew_script: Optional[str] = None,
         unsubscribe_script: Optional[str] = None,
         take_over_script: Optional[ScriptSetting] = None,
+        refund_script: Optional[str] = None,
         change_subscription_status_notification: Optional[NotificationSetting] = None,
         log_setting: Optional[LogSetting] = None,
     ):
@@ -65,6 +67,7 @@ class NamespaceOptions:
         self.renew_script = renew_script
         self.unsubscribe_script = unsubscribe_script
         self.take_over_script = take_over_script
+        self.refund_script = refund_script
         self.change_subscription_status_notification = change_subscription_status_notification
         self.log_setting = log_setting
 
