@@ -21,13 +21,16 @@ from ....core.model import LogSetting
 
 class NamespaceOptions:
     description: Optional[str]
+    max_pattern_count: Optional[int]
     log_setting: Optional[LogSetting]
     
     def __init__(
         self,
         description: Optional[str] = None,
+        max_pattern_count: Optional[int] = None,
         log_setting: Optional[LogSetting] = None,
     ):
         self.description = description
+        self.max_pattern_count = max_pattern_count
         self.log_setting = log_setting
 

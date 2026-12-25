@@ -27,6 +27,7 @@ class Namespace(CdkResource):
     stack: Stack
     name: str
     description: Optional[str] = None
+    max_pattern_count: Optional[int] = None
     log_setting: Optional[LogSetting] = None
 
     def __init__(
@@ -42,6 +43,7 @@ class Namespace(CdkResource):
         self.stack = stack
         self.name = name
         self.description = options.description if options.description else None
+        self.max_pattern_count = options.max_pattern_count if options.max_pattern_count else None
         self.log_setting = options.log_setting if options.log_setting else None
         stack.add_resource(
             self,
@@ -67,6 +69,8 @@ class Namespace(CdkResource):
             properties["Name"] = self.name
         if self.description is not None:
             properties["Description"] = self.description
+        if self.max_pattern_count is not None:
+            properties["MaxPatternCount"] = self.max_pattern_count
         if self.log_setting is not None:
             properties["LogSetting"] = self.log_setting.properties(
             )
