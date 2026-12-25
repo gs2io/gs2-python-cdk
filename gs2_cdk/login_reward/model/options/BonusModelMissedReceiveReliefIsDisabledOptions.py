@@ -19,6 +19,7 @@ from ....core.model import VerifyAction
 from ....core.model import ConsumeAction
 from ..enums.BonusModelMode import BonusModelMode
 from ..enums.BonusModelRepeat import BonusModelRepeat
+from ..enums.BonusModelResetOnMissedDay import BonusModelResetOnMissedDay
 from ..enums.BonusModelMissedReceiveRelief import BonusModelMissedReceiveRelief
 
 

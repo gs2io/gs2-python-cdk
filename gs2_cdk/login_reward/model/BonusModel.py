@@ -24,6 +24,7 @@ from .options.BonusModelMissedReceiveReliefIsEnabledOptions import BonusModelMis
 from .options.BonusModelMissedReceiveReliefIsDisabledOptions import BonusModelMissedReceiveReliefIsDisabledOptions
 from .enums.BonusModelMode import BonusModelMode
 from .enums.BonusModelRepeat import BonusModelRepeat
+from .enums.BonusModelResetOnMissedDay import BonusModelResetOnMissedDay
 from .enums.BonusModelMissedReceiveRelief import BonusModelMissedReceiveRelief
 
 
@@ -35,6 +36,7 @@ class BonusModel:
     period_event_id: Optional[str] = None
     reset_hour: Optional[int] = None
     repeat: Optional[BonusModelRepeat] = None
+    reset_on_missed_day: Optional[BonusModelResetOnMissedDay] = None
     rewards: Optional[List[Reward]] = None
     missed_receive_relief_verify_actions: Optional[List[VerifyAction]] = None
     missed_receive_relief_consume_actions: Optional[List[ConsumeAction]] = None
@@ -53,6 +55,7 @@ class BonusModel:
         self.period_event_id = options.period_event_id if options.period_event_id else None
         self.reset_hour = options.reset_hour if options.reset_hour else None
         self.repeat = options.repeat if options.repeat else None
+        self.reset_on_missed_day = options.reset_on_missed_day if options.reset_on_missed_day else None
         self.rewards = options.rewards if options.rewards else None
         self.missed_receive_relief_verify_actions = options.missed_receive_relief_verify_actions if options.missed_receive_relief_verify_actions else None
         self.missed_receive_relief_consume_actions = options.missed_receive_relief_consume_actions if options.missed_receive_relief_consume_actions else None
@@ -81,6 +84,7 @@ class BonusModel:
         name: str,
         missed_receive_relief: BonusModelMissedReceiveRelief,
         repeat: BonusModelRepeat,
+        reset_on_missed_day: BonusModelResetOnMissedDay,
         options: Optional[BonusModelModeIsStreamingOptions] = BonusModelModeIsStreamingOptions(),
     ) -> BonusModel:
         return BonusModel(
@@ -89,6 +93,7 @@ class BonusModel:
             missed_receive_relief,
             BonusModelOptions(
                 repeat,
+                reset_on_missed_day,
                 options.metadata,
                 options.period_event_id,
                 options.rewards,
@@ -152,6 +157,8 @@ class BonusModel:
             properties["resetHour"] = self.reset_hour
         if self.repeat is not None:
             properties["repeat"] = self.repeat.value
+        if self.reset_on_missed_day is not None:
+            properties["resetOnMissedDay"] = self.reset_on_missed_day.value
         if self.rewards is not None:
             properties["rewards"] = [
                 v.properties(

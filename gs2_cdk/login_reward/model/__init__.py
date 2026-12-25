@@ -17,6 +17,7 @@ from .BonusModel import BonusModel
 from .options.BonusModelOptions import BonusModelOptions
 from .enums.BonusModelMode import BonusModelMode
 from .enums.BonusModelRepeat import BonusModelRepeat
+from .enums.BonusModelResetOnMissedDay import BonusModelResetOnMissedDay
 from .enums.BonusModelMissedReceiveRelief import BonusModelMissedReceiveRelief
 from .options.BonusModelModeIsScheduleOptions import BonusModelModeIsScheduleOptions
 from .options.BonusModelModeIsStreamingOptions import BonusModelModeIsStreamingOptions

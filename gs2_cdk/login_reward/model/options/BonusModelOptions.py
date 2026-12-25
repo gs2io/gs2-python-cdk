@@ -19,6 +19,7 @@ from ....core.model import VerifyAction
 from ....core.model import ConsumeAction
 from ..enums.BonusModelMode import BonusModelMode
 from ..enums.BonusModelRepeat import BonusModelRepeat
+from ..enums.BonusModelResetOnMissedDay import BonusModelResetOnMissedDay
 from ..enums.BonusModelMissedReceiveRelief import BonusModelMissedReceiveRelief
 
 
@@ -27,6 +28,7 @@ class BonusModelOptions:
     period_event_id: Optional[str]
     reset_hour: Optional[int]
     repeat: Optional[BonusModelRepeat]
+    reset_on_missed_day: Optional[BonusModelResetOnMissedDay]
     rewards: Optional[List[Reward]]
     missed_receive_relief_verify_actions: Optional[List[VerifyAction]]
     missed_receive_relief_consume_actions: Optional[List[ConsumeAction]]
@@ -37,6 +39,7 @@ class BonusModelOptions:
         period_event_id: Optional[str] = None,
         reset_hour: Optional[int] = None,
         repeat: Optional[BonusModelRepeat] = None,
+        reset_on_missed_day: Optional[BonusModelResetOnMissedDay] = None,
         rewards: Optional[List[Reward]] = None,
         missed_receive_relief_verify_actions: Optional[List[VerifyAction]] = None,
         missed_receive_relief_consume_actions: Optional[List[ConsumeAction]] = None,
@@ -45,6 +48,7 @@ class BonusModelOptions:
         self.period_event_id = period_event_id
         self.reset_hour = reset_hour
         self.repeat = repeat
+        self.reset_on_missed_day = reset_on_missed_day
         self.rewards = rewards
         self.missed_receive_relief_verify_actions = missed_receive_relief_verify_actions
         self.missed_receive_relief_consume_actions = missed_receive_relief_consume_actions
